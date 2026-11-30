@@ -554,6 +554,40 @@ section.block, .sub-head { scroll-margin-top: 60px; }
   .tb-more { order: 5; }
 }
 
+/* ---------- Vyer ---------- */
+body[data-view="utforska"] [data-sec]:not([data-sec="utforska"]),
+body[data-view="lar"] [data-sec]:not([data-sec="lar"]),
+body[data-view="ova"] [data-sec]:not([data-sec="ova"]),
+body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none !important; }
+.topnav nav a[aria-current="page"] { color: var(--ink); background: var(--code-bg); font-weight: 700; }
+#err-controls, #spel { scroll-margin-top: 70px; }
+.lar-head { padding-top: 2.2rem; }
+.lar-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; }
+.lar-head p { color: var(--muted); max-width: 66ch; margin: .5rem 0 0; }
+.subnav { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+.subnav .chip { text-decoration: none; color: var(--ink); }
+.intro { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 1.8rem 0; }
+.legend-mini { display: grid; gap: .35rem; margin-top: .9rem; font-size: .86rem; color: var(--muted); }
+.legend-mini span { display: flex; align-items: center; gap: .5rem; }
+.legend-mini .sw { display: inline-block; width: 1.2rem; height: .8rem; }
+.pat.has-try { grid-template-rows: none; align-content: start; }
+.pat-try[data-demo="Modalfönster"] > p { display: none; }
+.pat-try { border-top: 1px dashed var(--line); padding-top: .7rem; font-size: .92rem; }
+.pat-try-label { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--hl); font-weight: 700; margin-bottom: .45rem; }
+.pat-try > p { margin: 0 0 .7rem !important; }
+.pat-note { color: var(--muted); font-size: .9rem; margin: .9rem 0 0; }
+.ws-panel.quiz-lock [role="tab"][aria-disabled="true"] { opacity: .38; cursor: not-allowed; }
+.ws-panel.quiz-lock [role="tab"][aria-disabled="true"]:hover { color: var(--muted); }
+.errstage { overflow: clip; }
+@media (min-width: 1100px) {
+  .intro { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.6rem; padding-block: 1.1rem .2rem; }
+  .intro h1 { font-size: 2.1rem; white-space: nowrap; }
+  .intro p { margin: 0; font-size: .95rem; max-width: 80ch; }
+  #utforska .sec-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #utforska.block { padding-top: .9rem; }
+  .err-panel { position: static; overflow: auto; overscroll-behavior: contain; }
+}
+
 @media (max-width: 1020px) {
   .explorer { grid-template-columns: 1fr; }
   .panel { position: static; }
@@ -632,35 +666,24 @@ section.block, .sub-head { scroll-margin-top: 60px; }
 <header class="topnav">
   <div class="wrap">
     <a class="brand" href="#utforska"><span class="brand-mark" aria-hidden="true"></span> Webbsidans anatomi</a>
-    <nav aria-label="Avsnitt">
-      <a href="#utforska">Utforska</a>
-      <a href="#responsiv">Responsiv design</a>
-      <a href="#inmatning">Mus eller finger</a>
-      <a href="#monster">Designmönster</a>
-      <a href="#prova">Prova själv</a>
-      <a href="#ova">Öva</a>
-      <a href="#ordlista">Ordlista</a>
+    <nav aria-label="Vyer" id="views-nav">
+      <a href="#utforska" data-view="utforska">Utforska</a>
+      <a href="#lar" data-view="lar">Lär dig</a>
+      <a href="#ova" data-view="ova">Öva</a>
+      <a href="#ordlista" data-view="ordlista">Ordlista</a>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap" data-sec="utforska">
   <div class="intro">
-    <div>
-      <div class="eyebrow">Anatomy of a web page · grundkurs i webbdesign</div>
-      <h1>Webbsidans anatomi</h1>
-      <p>Nästan alla webbplatser byggs av samma delar, men de kan se väldigt olika ut. Här lär du dig vad delarna heter på svenska och engelska, hur de beter sig på olika skärmar, vad som skiljer mus från finger och vilka designmönster som återkommer.</p>
-    </div>
-    <div class="legend" aria-label="Så använder du sidan">
-      <div><span class="sw hover"></span> Blå ram: delen du pekar på</div>
-      <div><span class="sw sel"></span> Orange ram: delen du har valt</div>
-      <div><span class="sw ruler"></span> Reglaget: ändra skärmens bredd</div>
-    </div>
+    <h1>Webbsidans anatomi</h1>
+    <p>Nästan alla webbplatser byggs av samma delar, men de kan se väldigt olika ut. Här lär du dig vad delarna heter på svenska och engelska, hur de beter sig på olika skärmar, vad som skiljer mus från finger och vilka designmönster som återkommer.</p>
   </div>
 </div>
 
 <!-- ============ UTFORSKA ============ -->
-<section class="block" id="utforska">
+<section class="block" id="utforska" data-sec="utforska">
   <div class="wrap">
     <div class="sec-head">
       <h2>Utforska en webbsida</h2>
@@ -816,8 +839,19 @@ section.block, .sub-head { scroll-margin-top: 60px; }
   </div>
 </section>
 
+<!-- ============ LÄR DIG ============ -->
+<div class="wrap lar-head" id="lar" data-sec="lar">
+  <h2>Lär dig</h2>
+  <p>Begreppen bakom exempelsidan. Knapparna Prova på exempelsidan tar dig tillbaka till Utforska, inställd så att du kan prova direkt.</p>
+  <nav class="subnav" aria-label="Avsnitt i Lär dig">
+    <a class="chip" href="#responsiv">Responsiv design</a>
+    <a class="chip" href="#inmatning">Mus eller finger</a>
+    <a class="chip" href="#monster">Designmönster</a>
+  </nav>
+</div>
+
 <!-- ============ RESPONSIV DESIGN ============ -->
-<section class="block" id="responsiv">
+<section class="block" id="responsiv" data-sec="lar">
   <div class="wrap">
     <div class="sec-head">
       <h2>Responsiv design</h2>
@@ -829,7 +863,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
 </section>
 
 <!-- ============ INMATNING ============ -->
-<section class="block" id="inmatning">
+<section class="block" id="inmatning" data-sec="lar">
   <div class="wrap">
     <div class="sec-head">
       <h2>Mus eller finger?</h2>
@@ -848,7 +882,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
         </tbody>
       </table>
     </div>
-    <div class="game">
+    <div class="game" id="spel">
       <div class="game-head">
         <div>
           <h3>Träffa målen</h3>
@@ -870,7 +904,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
 </section>
 
 <!-- ============ MÖNSTER ============ -->
-<section class="block" id="monster">
+<section class="block" id="monster" data-sec="lar">
   <div class="wrap">
     <div class="sec-head">
       <h2>Vanliga designmönster</h2>
@@ -878,19 +912,14 @@ section.block, .sub-head { scroll-margin-top: 60px; }
     </div>
     <div class="filters" role="group" aria-label="Filtrera mönster" id="filters"></div>
     <div class="patterns" id="patterns"></div>
+    <p class="pat-note">Flikar, Dragspel och Modalfönster går att prova direkt i korten.</p>
   </div>
 </section>
 
-<!-- ============ PROVA ============ -->
-<section class="block" id="prova">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Prova själv</h2>
-      <p>Tre vanliga gränssnittskomponenter <span class="en">(UI components)</span> som fungerar på riktigt. Klicka runt och lägg märke till hur de beter sig.</p>
-    </div>
-    <div class="demos">
-      <div class="demo">
-        <h3>Flikar</h3><span class="en">Tabs</span>
+<div id="demo-holder" hidden>
+  <div class="pat-try" data-demo="Flikar">
+    <div class="pat-try-label">Prova</div>
+
         <div class="tabs" id="tabs">
           <div role="tablist" aria-label="Exempelflikar">
             <button type="button" role="tab" id="t1" aria-selected="true" aria-controls="p1">Beskrivning</button>
@@ -901,17 +930,19 @@ section.block, .sub-head { scroll-margin-top: 60px; }
           <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>★★★★☆ "Bra, men levereras långsamt." Bara en panel syns åt gången.</div>
           <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>Prova piltangenterna: ← och → flyttar mellan flikarna.</div>
         </div>
-      </div>
-      <div class="demo">
-        <h3>Dragspel</h3><span class="en">Accordion</span>
+  </div>
+  <div class="pat-try" data-demo="Dragspel">
+    <div class="pat-try-label">Prova</div>
+
         <div class="acc">
           <details open><summary>Vad är ett dragspel?</summary><p>Rubriker som fälls ut när man klickar. Bra för vanliga frågor (FAQ).</p></details>
           <details><summary>Varför används det på mobilen?</summary><p>Det sparar plats. Användaren ser alla rubriker och öppnar bara det som är intressant.</p></details>
           <details><summary>När ska man undvika det?</summary><p>När användaren behöver se allt innehåll samtidigt för att jämföra.</p></details>
         </div>
-      </div>
-      <div class="demo">
-        <h3>Modalfönster</h3><span class="en">Modal dialog</span>
+  </div>
+  <div class="pat-try" data-demo="Modalfönster">
+    <div class="pat-try-label">Prova</div>
+
         <p style="margin:0 0 .8rem;font-size:.94rem">Ett fönster som lägger sig ovanpå sidan och kräver ett svar innan man kan fortsätta.</p>
         <button type="button" class="chip primary" id="open-modal">Öppna modalfönstret</button>
         <dialog id="modal" aria-labelledby="modal-title">
@@ -919,13 +950,11 @@ section.block, .sub-head { scroll-margin-top: 60px; }
           <p>Resten av sidan är nedtonad bakom ett överlägg <span class="en">(overlay)</span>. Stäng med knappen eller Esc-tangenten.</p>
           <button type="button" class="chip primary" id="close-modal">Stäng</button>
         </dialog>
-      </div>
-    </div>
   </div>
-</section>
+</div>
 
 <!-- ============ ÖVA ============ -->
-<section class="block" id="ova">
+<section class="block" id="ova" data-sec="ova">
   <div class="wrap">
     <div class="sec-head">
       <h2>Öva</h2>
@@ -936,7 +965,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
       <h3>Hitta fem fel</h3>
       <p>Någon har gjort en slarvig version av Norrviks bibliotek. Den innehåller fem designfel. Klicka där du tror att ett fel finns. Varje omgång väljer nya fel, så du kan spela flera gånger.</p>
     </div>
-    <div class="controls">
+    <div class="controls" id="err-controls">
       <div class="ctrl-row">
         <span class="ctrl-label">Nivå</span>
         <div class="seg" role="group" aria-label="Nivå" id="err-level">
@@ -953,8 +982,9 @@ section.block, .sub-head { scroll-margin-top: 60px; }
     <div class="explorer">
       <div class="left">
         <div class="stage errstage" id="err-stage" aria-label="Slarvig version av exempelsidan. Klicka där du ser ett fel."><div class="scaler" id="err-scaler"></div></div>
+        <p class="ws-hint">Scrolla inne i sidan. Felen kan finnas var som helst, även längst ner.</p>
       </div>
-      <aside class="panel" id="err-panel" aria-live="polite"></aside>
+      <aside class="panel err-panel" id="err-panel" aria-live="polite"></aside>
     </div>
 
     <div class="sub-head" id="uppdrag">
@@ -973,7 +1003,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
 </section>
 
 <!-- ============ ORDLISTA ============ -->
-<section class="block" id="ordlista">
+<section class="block" id="ordlista" data-sec="ordlista">
   <div class="wrap">
     <div class="sec-head">
       <h2>Ordlista</h2>
@@ -1239,11 +1269,9 @@ section.block, .sub-head { scroll-margin-top: 60px; }
   const wsMQ = window.matchMedia("(min-width: 1100px)");
   const topnavEl = document.querySelector(".topnav");
   function frameHeight() {
-    // Räknat från där sektionen hamnar när man klickar på Utforska i menyn
-    const sec = $("utforska");
-    const off = stage.getBoundingClientRect().top - sec.getBoundingClientRect().top;
-    const margin = parseFloat(getComputedStyle(sec).scrollMarginTop) || (topnavEl ? topnavEl.offsetHeight : 0);
-    return Math.max(360, Math.round(window.innerHeight - margin - off - 44));
+    // Hela Utforska-vyn ska rymmas på skärmen utan att man scrollar sidan
+    const top = stage.getBoundingClientRect().top + window.scrollY;
+    return Math.max(360, Math.round(window.innerHeight - top - 40));
   }
   function fit() {
     const avail = stage.clientWidth;
@@ -1285,6 +1313,8 @@ section.block, .sub-head { scroll-margin-top: 60px; }
   let wsReady = false;
   const wsTabs = Array.from(wsPanel.querySelectorAll('[role="tab"]'));
   function showTab(name, focus) {
+    // Under quizet är bara Quiz-fliken öppen, annars blandas utforskande och svar ihop
+    if (quiz && name !== "quiz") return;
     wsTabs.forEach(t => {
       const on = t.dataset.tab === name;
       t.setAttribute("aria-selected", String(on));
@@ -1294,15 +1324,27 @@ section.block, .sub-head { scroll-margin-top: 60px; }
     wsPanel.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== name; });
     $("ws-body").scrollTop = 0;
   }
+  function lockTabs(on) {
+    wsPanel.classList.toggle("quiz-lock", on);
+    wsTabs.forEach(t => {
+      if (t.dataset.tab === "quiz") return;
+      if (on) { t.setAttribute("aria-disabled", "true"); t.title = "Avsluta quizet först"; }
+      else { t.removeAttribute("aria-disabled"); t.removeAttribute("title"); }
+    });
+  }
   function markNews(name) {
     if (!wsReady) return;
     const t = wsTabs.find(x => x.dataset.tab === name);
     if (t && t.getAttribute("aria-selected") !== "true") t.classList.add("news");
   }
-  wsTabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+  wsTabs.forEach(t => t.addEventListener("click", () => {
+    if (quiz && t.dataset.tab !== "quiz") { showToast("Quizet pågår. Avsluta quizet för att använda de andra flikarna."); return; }
+    showTab(t.dataset.tab);
+  }));
   wsPanel.querySelector('[role="tablist"]').addEventListener("keydown", e => {
     const i = wsTabs.findIndex(t => t.getAttribute("aria-selected") === "true");
     let j = null;
+    if (quiz) return;
     if (e.key === "ArrowRight") j = (i + 1) % wsTabs.length;
     else if (e.key === "ArrowLeft") j = (i - 1 + wsTabs.length) % wsTabs.length;
     else if (e.key === "Home") j = 0;
@@ -1378,6 +1420,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
       <h3 style="margin-top:.4rem">Klicka på exempelsidan</h3>
       <p>Varje del du klickar på visas här med svenskt och engelskt namn, en förklaring och hur delen beter sig på små skärmar.</p>
       <p>Exempelsidan har <strong>${ORDER.length}</strong> namngivna delar. Vissa syns bara i vissa skärmbredder.</p>
+      <div class="legend-mini"><span><i class="sw hover"></i>Blå ram: delen du pekar på</span><span><i class="sw sel"></i>Orange ram: delen du har valt</span></div>
       <div class="panel-nav"><span>Guidad tur</span><button type="button" data-go="start">Börja från toppen →</button></div>`;
   }
   function renderPart(id) {
@@ -1510,7 +1553,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
     quiz = { score: 0, n: 0, plan: shuffle(QPLAN.slice()), used: new Set(), lastPart: null, cats: {} };
     Object.keys(QCATS).forEach(k => { quiz.cats[k] = { r: 0, n: 0 }; });
     browser.classList.add("quiz-on"); quizBtn.textContent = "Avsluta quiz";
-    $("quiz-tab").classList.add("running"); showTab("quiz");
+    $("quiz-tab").classList.add("running"); showTab("quiz"); lockTabs(true);
     nextQuestion();
   }
   function stopQuiz() {
@@ -1518,7 +1561,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
     if (hoverEl) { hoverEl.classList.remove("is-hover"); hoverEl = null; }
     browser.classList.remove("quiz-on");
     const s = quiz; quiz = null; quizBtn.textContent = "Starta quiz";
-    $("quiz-tab").classList.remove("running");
+    $("quiz-tab").classList.remove("running"); lockTabs(false); toast.hidden = true;
     const rows = Object.entries(s.cats).filter(([, c]) => c.n).map(([k, c]) =>
       `<li><span>${QCATS[k].name}</span><span class="qbar"><i style="width:${Math.round(100 * c.r / c.n)}%"></i></span><b>${c.r}/${c.n}</b></li>`).join("");
     const weak = Object.entries(s.cats).filter(([, c]) => c.n && c.r / c.n < .67).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n)[0];
@@ -1655,7 +1698,16 @@ section.block, .sub-head { scroll-margin-top: 60px; }
       <dl><dt>Används när</dt><dd>${esc(p.when)}</dd><dt>Tänk på</dt><dd>${esc(p.tip)}</dd></dl></article>`;
   }
   $("resp-cards").innerHTML = RESP.map(p => cardHtml(p, "")).join("");
-  function renderPatterns(cat) { $("patterns").innerHTML = PATTERNS.filter(p => cat === "all" || p.cat === cat).map(p => cardHtml(p, CATS[p.cat])).join(""); }
+  // Demokomponenterna flyttas in i sina mönsterkort (samma element, så att lyssnarna följer med)
+  const demoEls = Array.from(document.querySelectorAll("#demo-holder .pat-try"));
+  function renderPatterns(cat) {
+    demoEls.forEach(d => $("demo-holder").appendChild(d));
+    $("patterns").innerHTML = PATTERNS.filter(p => cat === "all" || p.cat === cat).map(p => cardHtml(p, CATS[p.cat])).join("");
+    demoEls.forEach(d => {
+      const card = Array.from($("patterns").querySelectorAll(".pat")).find(c => c.querySelector("h3").textContent === d.dataset.demo);
+      if (card) { card.classList.add("has-try"); card.appendChild(d); }
+    });
+  }
   $("filters").innerHTML = Object.entries(CATS).map(([k, v]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === "all"}">${v}</button>`).join("");
   $("filters").addEventListener("click", e => {
     const b = e.target.closest("[data-cat]"); if (!b) return;
@@ -1663,7 +1715,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
     renderPatterns(b.dataset.cat);
   });
   renderPatterns("all");
-  $("try-resp").onclick = () => { setWidth(1280); $("utforska").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("vp").focus({ preventScroll: true }), 500); };
+  $("try-resp").onclick = () => { go("utforska"); setWidth(1280); showTab("resp"); setTimeout(() => $("vp").focus({ preventScroll: true }), 300); };
 
   // ---------- Flikar ----------
   const tabs = Array.from(document.querySelectorAll("#tabs [role=tab]"));
@@ -1789,7 +1841,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
     });
     if (hits.length >= 2) showToast(`Fingret täckte ${hits.length} klickytor samtidigt. Risk för feltryck!`);
   });
-  $("try-touch").onclick = () => { setInput("touch"); $("utforska").scrollIntoView({ behavior: "smooth" }); };
+  $("try-touch").onclick = () => { go("utforska"); setWidth(375); setInput("touch"); };
   $("touch-cards").innerHTML = TOUCHC.map(p => cardHtml(p, "")).join("");
 
   // ---------- Träffa målen ----------
@@ -1942,7 +1994,17 @@ section.block, .sub-head { scroll-margin-top: 60px; }
     errScale = Math.min(1, avail / w);
     errBrowser.style.width = w + "px"; errScaler.style.width = w + "px";
     errScaler.style.transform = `translateX(${Math.max(0, (avail - w * errScale) / 2)}px) scale(${errScale})`;
-    errStage.style.height = Math.ceil(errBrowser.offsetHeight * errScale) + "px";
+    if (wsMQ.matches) {
+      // Samma fönster som i Utforska: lika högt som skärmen, scrollar inuti
+      const navH = topnavEl ? topnavEl.offsetHeight : 0;
+      const fh = Math.max(360, Math.round(window.innerHeight - navH - 12 - $("err-controls").offsetHeight - 16 - 40));
+      errBrowser.classList.add("ws-frame");
+      errBrowser.style.height = (fh / errScale) + "px";
+      errStage.style.height = fh + "px"; errPanel.style.height = fh + "px";
+    } else {
+      errBrowser.classList.remove("ws-frame"); errBrowser.style.height = ""; errPanel.style.height = "";
+      errStage.style.height = Math.ceil(errBrowser.offsetHeight * errScale) + "px";
+    }
   }
   if (window.ResizeObserver) { new ResizeObserver(fitErr).observe(errStage); new ResizeObserver(fitErr).observe(errScaler); }
   window.addEventListener("resize", fitErr);
@@ -2035,7 +2097,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
   });
   function gotoPart(id) {
     if (quiz) stopQuiz();
-    $("utforska").scrollIntoView({ behavior: "smooth" });
+    go("utforska");
     const el = allParts().find(x => x.dataset.part === id && isVisible(x));
     if (el) select(el);
     else { select(null); showTab("del"); panel.innerHTML = `<div class="eyebrow">Syns inte just nu</div><h3 style="margin-top:.4rem">${esc(PARTS[id].sv)}</h3><p>Den här delen syns inte i den nuvarande skärmbredden. Dra reglaget för att hitta den.</p>`; }
@@ -2044,10 +2106,10 @@ section.block, .sub-head { scroll-margin-top: 60px; }
   newRound();
 
   // ---------- Öva: Uppdrag ----------
-  const goUtforska = () => $("utforska").scrollIntoView({ behavior: "smooth" });
+  const goUtforska = () => go("utforska");
   const TASKS = [
     { id: "bp", title: "Hitta brytpunkterna", text: "Dra reglaget långsamt från 1440 till 320 px. Vid vilka bredder hoppar layouten? Skriv ner tre saker som ändras vid varje hopp.",
-      btn: "Gå till reglaget", act: () => { setWidth(1440); goUtforska(); setTimeout(() => $("vp").focus({ preventScroll: true }), 500); },
+      btn: "Gå till reglaget", act: () => { goUtforska(); setWidth(1440); showTab("resp"); setTimeout(() => $("vp").focus({ preventScroll: true }), 500); },
       answer: "Vid 1000 px: sökfältet krymper till en ikon, korten går från tre till två kolumner och sidofältet flyttar under innehållet. Vid 620 px: toppfältet försvinner, menyn göms bakom en hamburgermeny, toppbilden tas bort och korten läggs i en kolumn." },
     { id: "gone", title: "Vart tog det vägen?", text: "Ställ in Mobil. Vilka delar har försvunnit, och var hittar man deras innehåll nu? Tryck på hamburgermenyn.",
       btn: "Visa mobilläget", act: () => { setWidth(375); goUtforska(); },
@@ -2056,19 +2118,19 @@ section.block, .sub-head { scroll-margin-top: 60px; }
       btn: "Gå till exempelsidan", act: () => { setWidth(1280); goUtforska(); },
       answer: "Nyhetsbrevets fält har bara platshållartext och ingen synlig etikett. Cookie-bannern har bara \"Jag förstår\" och ingen Neka-knapp. Diskutera: kakor som krävs för att sidan ska fungera behöver faktiskt inget samtycke. Är bannern då fel?" },
     { id: "looks", title: "Fyra utseenden, samma delar", text: "Välj en del, till exempel sidhuvudet eller korten, och jämför den i alla fyra utseenden. Beskriv skillnaderna med orden typsnitt, färg, form och luft.",
-      btn: "Gå till utseendena", act: goUtforska,
+      btn: "Gå till utseendena", act: () => { goUtforska(); showTab("var"); },
       answer: "Exempel för sidhuvudet. Klassisk: logotyp till vänster och meny i mitten. Minimal: mycket luft och en understruken aktiv länk utan färg. Lekfull: centrerat, runda menyknappar och tjocka konturer. Magasin: mörkt, kursiv logotyp och meny i versaler med extra luft mellan bokstäverna." },
     { id: "finger", title: "För små för fingret", text: "Välj Finger och Mobil. Vilka klickytor blir röda? Tryck sedan på Anpassa för finger. Vad ändrades, och vad är priset för att knapparna blir större?",
-      btn: "Visa fingerläget", act: () => { setWidth(375); setInput("touch"); goUtforska(); },
+      btn: "Visa fingerläget", act: () => { goUtforska(); setWidth(375); setInput("touch"); },
       answer: "Bland annat logotypen, hamburgermenyn, brödsmulorna, sidnumreringen, prenumerera-knappen och de sociala ikonerna är under 44 punkter höga. Efter anpassningen är alla minst 44 × 44. Priset är att allt tar mer plats, så sidan blir längre och mindre syns på en gång." },
     { id: "game", title: "Träffa målen", text: "Spela Träffa målen i fingerläget, tio tryck på varje storlek. Vid vilken storlek börjar du missa? Jämför med 44 px-regeln.",
-      btn: "Gå till spelet", act: () => document.querySelector(".game").scrollIntoView({ behavior: "smooth", block: "center" }),
+      btn: "Gå till spelet", act: () => go("spel"),
       answer: "De flesta missar ofta på 16 och 24 px och träffar nästan alltid på 44 och 56 px. Det är därför riktlinjerna säger minst 44–48 punkter för pekskärm." },
     { id: "quiz", title: "Quizet", text: "Gör en hel omgång på tio frågor. Frågorna blandar sidans delar, användarna, responsivitet, mönster och mus eller finger. Byt sedan till mobilläget och gör en omgång till. Målet är minst 8 rätt.",
       btn: "Starta quizet", act: () => { goUtforska(); if (!quiz) startQuiz(); },
       answer: "Quizet rättar själv och visar på slutet hur det gick inom varje område. Det område du fick minst rätt på är det du ska repetera först." },
     { id: "errors", title: "Hitta fem fel, alla nivåer", text: "Klara Lätt, Svårare och Mobil i Hitta fem fel. Försök utan ledtrådar och med högst två missar per omgång.",
-      btn: "Gå till Hitta fem fel", act: () => $("fel").scrollIntoView({ behavior: "smooth" }),
+      btn: "Gå till Hitta fem fel", act: () => go("err-controls"),
       answer: "Facit finns i spelet. Läs förklaringen till varje fel: de bygger på samma regler som tipsen i Utforska." },
     { id: "real", home: true, title: "Analysera en riktig webbplats", text: "Öppna en webbplats du använder ofta, till exempel kommunens, en webbutik eller en tidning. Hitta minst tio av delarna från exempelsidan och skriv ner vad de heter. Gör sedan fönstret smalt och anteckna vad som händer.",
       answer: "Tips: ta skärmbilder i bred och smal storlek och skriv delarnas namn direkt på bilderna." },
@@ -2110,6 +2172,35 @@ section.block, .sub-head { scroll-margin-top: 60px; }
   $("task-reset").onclick = () => { tDone = {}; saveTasks(); renderTasks(); };
   renderTasks();
 
+  // ---------- Vyer ----------
+  // Menyn byter vy i stället för att scrolla genom en lång sida.
+  const VIEWS = ["utforska", "lar", "ova", "ordlista"];
+  function viewOf(el) { const s = el && el.closest("[data-sec]"); return s ? s.dataset.sec : "utforska"; }
+  function setView(v) {
+    if (document.body.dataset.view === v) return false;
+    document.body.dataset.view = v;
+    document.querySelectorAll("#views-nav a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    window.dispatchEvent(new Event("resize"));
+    return true;
+  }
+  function go(id, push) {
+    const el = (id && document.getElementById(id)) || $("utforska");
+    const v = viewOf(el);
+    if (v !== "utforska" && quiz) stopQuiz();
+    setView(v);
+    if (push !== false) { const hash = "#" + (el.id || v); if (location.hash !== hash) history.pushState(null, "", hash); }
+    requestAnimationFrame(() => {
+      if (VIEWS.includes(el.id) || v === "utforska") window.scrollTo({ top: 0, behavior: "instant" });
+      else el.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.closest(".site")) return;
+    const id = a.getAttribute("href").slice(1); if (!id || !document.getElementById(id)) return;
+    e.preventDefault(); go(id);
+  });
+  window.addEventListener("popstate", () => go(location.hash.slice(1), false));
+
   // ---------- Start ----------
   applyLabels();
   renderIntro();
@@ -2118,5 +2209,7 @@ section.block, .sub-head { scroll-margin-top: 60px; }
   updateTargets(true);
   showTab("del");
   wsReady = true;
+  { const id = location.hash.slice(1), el = id && document.getElementById(id);
+    setView(viewOf(el)); if (el && viewOf(el) !== "utforska") requestAnimationFrame(() => el.scrollIntoView({ block: "start" })); }
 })();
 </script>
