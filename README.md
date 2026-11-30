@@ -15,6 +15,10 @@ På sidan kan du bland annat:
 
 Sidan är en enda fristående fil, `index.html`, med bilderna inbäddade. Öppna den direkt i webbläsaren eller via GitHub Pages-länken för det här repot.
 
+## Tidigare version
+
+Den första versionen, där allt låg på en lång sida, finns kvar som `arkiv/v1-langsida.html`, i grenen `v1-langsida` och som taggen `v1-langsida`.
+
 ## Bilder
 
 Fotona är CC0-licensierade (StockSnap via Openverse). Källorna står i sidans sidfot.

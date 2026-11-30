@@ -486,6 +486,128 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 .g-stat b { font-family: var(--f-mono); font-size: .8rem; display: block; }
 @media (max-width: 520px) { .cell { height: 90px; } .g-stat { font-size: .75rem; } }
 
+/* ---------- Arbetsyta: verktygsrad, ram och flikar ---------- */
+section.block, .sub-head { scroll-margin-top: 60px; }
+.toolbar { gap: .55rem; padding: .6rem .9rem; position: relative; z-index: 4; }
+.tb-width { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: .4rem 1rem; align-items: center; }
+.tb-width .ctrl-label { min-width: 0; }
+.tb-width .width-out { min-width: 6.5rem; font-size: .88rem; }
+.tb-width .width-out b { font-size: .92rem; }
+.toolbar .ticks i { white-space: nowrap; }
+.tb-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.4rem; }
+.tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
+.tb-group .ctrl-label { min-width: 0; }
+.tb-row .spacer { flex: 1; }
+.tb-more { position: relative; }
+.tb-more summary { list-style: none; cursor: pointer; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .4rem .85rem; font-size: .9rem; display: inline-flex; align-items: center; gap: .4rem; }
+.tb-more summary::-webkit-details-marker { display: none; }
+.tb-more summary::after { content: "▾"; font-size: .75rem; color: var(--muted); }
+.tb-more[open] summary { border-color: var(--hl); background: var(--hl-soft); }
+.tb-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 6; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .8rem .9rem; display: grid; gap: .6rem; justify-items: start; box-shadow: 0 14px 30px -16px rgba(10, 20, 40, .4); width: max-content; }
+.ws-panel { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.ws-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0; padding: .35rem .4rem 0; border-bottom: 1px solid var(--line); flex: none; }
+.ws-tabs [role="tab"] { border: 0; background: none; padding: .5rem .45rem .45rem; cursor: pointer; border-bottom: 3px solid transparent; color: var(--muted); font-size: .86rem; white-space: nowrap; flex: 1 0 auto; position: relative; margin-bottom: -1px; }
+.ws-tabs [role="tab"]:hover { color: var(--ink); }
+.ws-tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--hl); color: var(--ink); font-weight: 700; }
+.ws-tabs [role="tab"].news::after { content: ""; position: absolute; top: .35rem; right: .15rem; width: 7px; height: 7px; border-radius: 50%; background: var(--hl); }
+.ws-body { padding: 1.1rem 1.2rem 1rem; min-height: 0; flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; }
+.ws-body > [hidden] { display: none; }
+.ws-panel .info { border: 0; padding: 0; background: none; border-radius: 0; }
+.ws-panel .info li { grid-template-columns: 8rem minmax(0, 1fr); }
+.quiz-intro p { color: var(--muted); font-size: .94rem; }
+#quiz-tab #quiz-toggle { margin: .3rem 0 .2rem; }
+#quiz-tab.running .quiz-intro { display: none; }
+#quiz-tab:not([hidden]) { display: flex; flex-direction: column; align-items: stretch; }
+#quiz-tab #quiz-toggle { align-self: flex-start; }
+#quiz-tab.running #quiz-toggle { order: 2; margin: 1rem 0 0; background: var(--surface); color: var(--ink); border-color: var(--line); font-size: .82rem; padding: .3rem .7rem; }
+#qpanel:not(:empty) { margin-top: .6rem; }
+#quiz-tab:not(.running) #qpanel:not(:empty) { border-top: 1px solid var(--line); padding-top: 1rem; }
+#quiz-tab.running #qpanel { margin-top: 0; }
+.ws-frame { display: flex; flex-direction: column; }
+.ws-frame .chrome { flex: none; }
+.ws-frame .site { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ws-hint { display: none; }
+@media (min-width: 1100px) {
+  #utforska.block { padding-top: 1.2rem; }
+  #utforska .sec-head { margin-bottom: .7rem; }
+  #utforska .sec-head p { display: none; }
+  #utforska .explorer { grid-template-columns: minmax(0, 1fr) 360px; gap: 1rem; }
+  #utforska .ws-panel { position: static; }
+  .ws-hint { display: block; font-size: .8rem; color: var(--muted); margin: -.55rem 0 0; text-align: center; }
+}
+@media (min-width: 1100px) and (max-height: 820px) {
+  #utforska.block { padding-top: .8rem; }
+  #utforska .sec-head { margin-bottom: .45rem; }
+  #utforska .sec-head h2 { font-size: 1.45rem; }
+  .toolbar { padding: .45rem .8rem; gap: .4rem; }
+  .toolbar .seg button { padding: .32rem .7rem; }
+  .toolbar .tb-more summary, .toolbar .chip { padding: .3rem .75rem; }
+}
+@media (max-width: 760px) {
+  .tb-width { grid-template-columns: minmax(0, 1fr) auto; }
+  .tb-width .ctrl-label { grid-column: 1 / -1; }
+  .tb-width .ruler-wrap { grid-column: 1 / -1; }
+  .tb-width .width-out { text-align: left; }
+  .tb-pop { right: auto; left: 0; }
+}
+@media (max-width: 1099px) {
+  .tb-more { order: 5; }
+}
+
+/* ---------- Vyer ---------- */
+body[data-view="utforska"] [data-sec]:not([data-sec="utforska"]),
+body[data-view="lar"] [data-sec]:not([data-sec="lar"]),
+body[data-view="ova"] [data-sec]:not([data-sec="ova"]),
+body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none !important; }
+.topnav nav a[aria-current="page"] { color: var(--ink); background: var(--code-bg); font-weight: 700; }
+#err-controls, #spel { scroll-margin-top: 70px; }
+.lar-head { padding-top: 2.2rem; }
+.lar-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; }
+.lar-head p { color: var(--muted); max-width: 66ch; margin: .5rem 0 0; }
+.subnav { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+.subnav .chip { text-decoration: none; color: var(--ink); }
+.intro { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 1.8rem 0; }
+.legend-mini { display: grid; gap: .35rem; margin-top: .9rem; font-size: .86rem; color: var(--muted); }
+.legend-mini span { display: flex; align-items: center; gap: .5rem; }
+.legend-mini .sw { display: inline-block; width: 1.2rem; height: .8rem; }
+.pat.has-try { grid-template-rows: none; align-content: start; }
+.pat-try[data-demo="Modalfönster"] > p { display: none; }
+.pat-try { border-top: 1px dashed var(--line); padding-top: .7rem; font-size: .92rem; }
+.pat-try-label { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--hl); font-weight: 700; margin-bottom: .45rem; }
+.pat-try > p { margin: 0 0 .7rem !important; }
+.pat-note { color: var(--muted); font-size: .9rem; margin: .9rem 0 0; }
+.ws-panel.quiz-lock [role="tab"][aria-disabled="true"] { opacity: .38; cursor: not-allowed; }
+.ws-panel.quiz-lock [role="tab"][aria-disabled="true"]:hover { color: var(--muted); }
+.errstage { overflow: clip; }
+@media (min-width: 1100px) {
+  .intro { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.6rem; padding-block: 1.1rem .2rem; }
+  .intro h1 { font-size: 2.1rem; white-space: nowrap; }
+  .intro p { margin: 0; font-size: .95rem; max-width: 80ch; }
+  #utforska .sec-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #utforska.block { padding-top: .9rem; }
+  .err-panel { position: static; overflow: auto; overscroll-behavior: contain; }
+}
+
+.auto-badge { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: .15rem .5rem; }
+.auto-badge[hidden] { display: none; }
+.note.auto-guess { background: var(--blue-soft); margin: .6rem 0 .7rem; font-size: .9rem; }
+
+.task-banner { display: flex; gap: .8rem 1.2rem; align-items: flex-start; background: var(--hl-soft); border: 1px solid var(--hl); border-radius: 12px; padding: .6rem .9rem; margin-bottom: .6rem; }
+.task-banner[hidden] { display: none; }
+.task-banner .tb-main { flex: 1; min-width: 0; }
+.task-banner .tb-head { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.task-banner .cat { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--hl); font-weight: 700; }
+.task-banner b { font-family: var(--f-display); font-size: 1.02rem; }
+.task-banner p { margin: .2rem 0 0; font-size: .92rem; }
+.task-banner details { font-size: .88rem; margin-top: .2rem; }
+.task-banner summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.task-banner .tb-actions { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: flex-end; }
+.task-banner .tb-close { border: 0; background: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--muted); padding: .1rem .3rem; }
+.task.flash { animation: taskflash 1.4s ease; }
+@keyframes taskflash { 0%, 40% { box-shadow: 0 0 0 3px var(--hl); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (min-width: 1100px) { body.has-task .intro { display: none; } body.has-task #utforska.block { padding-top: 1.1rem; } }
+@media (max-width: 760px) { .task-banner { flex-direction: column; } .task-banner .tb-actions { justify-content: flex-start; } }
+
 @media (max-width: 1020px) {
   .explorer { grid-template-columns: 1fr; }
   .panel { position: static; }
@@ -564,43 +686,33 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 <header class="topnav">
   <div class="wrap">
     <a class="brand" href="#utforska"><span class="brand-mark" aria-hidden="true"></span> Webbsidans anatomi</a>
-    <nav aria-label="Avsnitt">
-      <a href="#utforska">Utforska</a>
-      <a href="#responsiv">Responsiv design</a>
-      <a href="#inmatning">Mus eller finger</a>
-      <a href="#monster">Designmönster</a>
-      <a href="#prova">Prova själv</a>
-      <a href="#ova">Öva</a>
-      <a href="#ordlista">Ordlista</a>
+    <nav aria-label="Vyer" id="views-nav">
+      <a href="#utforska" data-view="utforska">Utforska</a>
+      <a href="#lar" data-view="lar">Lär dig</a>
+      <a href="#ova" data-view="ova">Öva</a>
+      <a href="#ordlista" data-view="ordlista">Ordlista</a>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap" data-sec="utforska">
   <div class="intro">
-    <div>
-      <div class="eyebrow">Anatomy of a web page · grundkurs i webbdesign</div>
-      <h1>Webbsidans anatomi</h1>
-      <p>Nästan alla webbplatser byggs av samma delar, men de kan se väldigt olika ut. Här lär du dig vad delarna heter på svenska och engelska, hur de beter sig på olika skärmar, vad som skiljer mus från finger och vilka designmönster som återkommer.</p>
-    </div>
-    <div class="legend" aria-label="Så använder du sidan">
-      <div><span class="sw hover"></span> Blå ram: delen du pekar på</div>
-      <div><span class="sw sel"></span> Orange ram: delen du har valt</div>
-      <div><span class="sw ruler"></span> Reglaget: ändra skärmens bredd</div>
-    </div>
+    <h1>Webbsidans anatomi</h1>
+    <p>Nästan alla webbplatser byggs av samma delar, men de kan se väldigt olika ut. Här lär du dig vad delarna heter på svenska och engelska, hur de beter sig på olika skärmar, vad som skiljer mus från finger och vilka designmönster som återkommer.</p>
   </div>
 </div>
 
 <!-- ============ UTFORSKA ============ -->
-<section class="block" id="utforska">
+<section class="block" id="utforska" data-sec="utforska">
   <div class="wrap">
     <div class="sec-head">
       <h2>Utforska en webbsida</h2>
       <p>Klicka på en del för att se vad den heter och vad den gör. Dra i reglaget för att se hur sidan anpassar sig till olika skärmar, och byt utseende för att se hur samma delar kan formges på helt olika sätt.</p>
     </div>
 
-    <div class="controls">
-      <div class="width-ctrl">
+    <div class="task-banner" id="task-banner" role="region" aria-label="Pågående uppdrag" hidden></div>
+    <div class="controls toolbar" id="toolbar">
+      <div class="tb-width">
         <span class="ctrl-label">Skärmbredd</span>
         <div class="ruler-wrap">
           <div class="ruler" aria-hidden="true">
@@ -612,37 +724,39 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
           <div class="ticks" aria-hidden="true"><i style="left:0%;transform:none">320</i><i style="left:26.79%">620</i><i style="left:60.71%">1000</i><i style="left:100%;transform:translateX(-100%)">1440 px</i></div>
         </div>
         <div class="width-out" id="width-out" aria-live="polite"></div>
-      </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Snabbval</span>
-        <div class="seg" role="group" aria-label="Enhet">
+        <div class="seg" role="group" aria-label="Snabbval av enhet">
           <button type="button" data-w="375" aria-pressed="false">Mobil</button>
           <button type="button" data-w="800" aria-pressed="false">Surfplatta</button>
           <button type="button" data-w="1280" aria-pressed="false">Dator</button>
         </div>
       </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Utseende</span>
-        <div class="seg" role="group" aria-label="Utseende" id="variant-seg"></div>
-      </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Inmatning</span>
-        <div class="seg" role="group" aria-label="Inmatning">
-          <button type="button" id="in-mouse" aria-pressed="true">Mus</button>
-          <button type="button" id="in-touch" aria-pressed="false">Finger</button>
+      <div class="tb-row">
+        <div class="tb-group">
+          <span class="ctrl-label">Utseende</span>
+          <div class="seg" role="group" aria-label="Utseende" id="variant-seg"></div>
         </div>
-        <button type="button" class="chip" id="coarse-toggle" aria-pressed="false" hidden>Anpassa för finger</button>
-      </div>
-      <div class="ctrl-row">
-        <span class="ctrl-label">Etiketter</span>
-        <div class="seg" role="group" aria-label="Etikettspråk">
-          <button type="button" id="lang-sv" aria-pressed="true">Svenska</button>
-          <button type="button" id="lang-en" aria-pressed="false">English</button>
-          <button type="button" id="lang-both" aria-pressed="false">Båda</button>
+        <div class="tb-group">
+          <span class="ctrl-label">Inmatning</span>
+          <div class="seg" role="group" aria-label="Inmatning">
+            <button type="button" id="in-mouse" aria-pressed="true">Mus</button>
+            <button type="button" id="in-touch" aria-pressed="false">Finger</button>
+          </div>
+          <span class="auto-badge" id="auto-badge" hidden title="Sidan gissade utifrån din enhet">gissat</span>
+          <button type="button" class="chip" id="coarse-toggle" aria-pressed="false" hidden>Anpassa för finger</button>
         </div>
-        <button type="button" class="chip" id="labels-toggle" aria-pressed="false">Visa alla etiketter</button>
         <span class="spacer"></span>
-        <button type="button" class="chip primary" id="quiz-toggle">Starta quiz</button>
+        <details class="tb-more">
+          <summary>Etiketter</summary>
+          <div class="tb-pop">
+            <span class="ctrl-label">Språk på etiketterna</span>
+            <div class="seg" role="group" aria-label="Etikettspråk">
+              <button type="button" id="lang-sv" aria-pressed="true">Svenska</button>
+              <button type="button" id="lang-en" aria-pressed="false">English</button>
+              <button type="button" id="lang-both" aria-pressed="false">Båda</button>
+            </div>
+            <button type="button" class="chip" id="labels-toggle" aria-pressed="false">Visa alla etiketter</button>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -716,21 +830,50 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
             </div>
           </div>
         </div>
-
-        <div class="infos">
-          <div class="info" id="resp-info"></div>
-          <div class="info" id="var-info"></div>
-          <div class="info wide" id="input-info"></div>
-        </div>
+        <p class="ws-hint">Scrolla inne i exempelsidan för att se hela sidan.</p>
       </div>
 
-      <aside class="panel" id="panel" aria-live="polite"></aside>
+      <aside class="panel ws-panel" id="ws-panel" aria-label="Information om exempelsidan">
+        <div class="ws-tabs" role="tablist" aria-label="Vad vill du veta?">
+          <button type="button" role="tab" id="tab-del" aria-controls="panel" aria-selected="true" data-tab="del">Delen</button>
+          <button type="button" role="tab" id="tab-resp" aria-controls="resp-info" aria-selected="false" tabindex="-1" data-tab="resp">Responsivt</button>
+          <button type="button" role="tab" id="tab-var" aria-controls="var-info" aria-selected="false" tabindex="-1" data-tab="var">Utseende</button>
+          <button type="button" role="tab" id="tab-ink" aria-controls="input-info" aria-selected="false" tabindex="-1" data-tab="ink">Inmatning</button>
+          <button type="button" role="tab" id="tab-quiz" aria-controls="quiz-tab" aria-selected="false" tabindex="-1" data-tab="quiz">Quiz</button>
+        </div>
+        <div class="ws-body" id="ws-body">
+          <div role="tabpanel" aria-labelledby="tab-del" data-panel="del" id="panel" aria-live="polite"></div>
+          <div role="tabpanel" aria-labelledby="tab-resp" data-panel="resp" id="resp-info" class="info" hidden></div>
+          <div role="tabpanel" aria-labelledby="tab-var" data-panel="var" id="var-info" class="info" hidden></div>
+          <div role="tabpanel" aria-labelledby="tab-ink" data-panel="ink" id="input-info" class="info" hidden></div>
+          <div role="tabpanel" aria-labelledby="tab-quiz" data-panel="quiz" id="quiz-tab" hidden>
+            <div class="quiz-intro">
+              <div class="eyebrow">Quiz</div>
+              <h3 style="margin-top:.4rem">Testa dig själv</h3>
+              <p>Tio frågor om delarna, om användarna som besöker sidan, om responsivitet, om mönster och om mus eller finger. Vissa frågor svarar du på genom att klicka på exempelsidan.</p>
+            </div>
+            <button type="button" class="chip primary" id="quiz-toggle">Starta quiz</button>
+            <div id="qpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
 
+<!-- ============ LÄR DIG ============ -->
+<div class="wrap lar-head" id="lar" data-sec="lar">
+  <h2>Lär dig</h2>
+  <p>Begreppen bakom exempelsidan. Knapparna Prova på exempelsidan tar dig tillbaka till Utforska, inställd så att du kan prova direkt.</p>
+  <nav class="subnav" aria-label="Avsnitt i Lär dig">
+    <a class="chip" href="#responsiv">Responsiv design</a>
+    <a class="chip" href="#inmatning">Mus eller finger</a>
+    <a class="chip" href="#monster">Designmönster</a>
+  </nav>
+</div>
+
 <!-- ============ RESPONSIV DESIGN ============ -->
-<section class="block" id="responsiv">
+<section class="block" id="responsiv" data-sec="lar">
   <div class="wrap">
     <div class="sec-head">
       <h2>Responsiv design</h2>
@@ -742,7 +885,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 </section>
 
 <!-- ============ INMATNING ============ -->
-<section class="block" id="inmatning">
+<section class="block" id="inmatning" data-sec="lar">
   <div class="wrap">
     <div class="sec-head">
       <h2>Mus eller finger?</h2>
@@ -761,7 +904,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
         </tbody>
       </table>
     </div>
-    <div class="game">
+    <div class="game" id="spel">
       <div class="game-head">
         <div>
           <h3>Träffa målen</h3>
@@ -783,7 +926,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 </section>
 
 <!-- ============ MÖNSTER ============ -->
-<section class="block" id="monster">
+<section class="block" id="monster" data-sec="lar">
   <div class="wrap">
     <div class="sec-head">
       <h2>Vanliga designmönster</h2>
@@ -791,19 +934,14 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     </div>
     <div class="filters" role="group" aria-label="Filtrera mönster" id="filters"></div>
     <div class="patterns" id="patterns"></div>
+    <p class="pat-note">Flikar, Dragspel och Modalfönster går att prova direkt i korten.</p>
   </div>
 </section>
 
-<!-- ============ PROVA ============ -->
-<section class="block" id="prova">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Prova själv</h2>
-      <p>Tre vanliga gränssnittskomponenter <span class="en">(UI components)</span> som fungerar på riktigt. Klicka runt och lägg märke till hur de beter sig.</p>
-    </div>
-    <div class="demos">
-      <div class="demo">
-        <h3>Flikar</h3><span class="en">Tabs</span>
+<div id="demo-holder" hidden>
+  <div class="pat-try" data-demo="Flikar">
+    <div class="pat-try-label">Prova</div>
+
         <div class="tabs" id="tabs">
           <div role="tablist" aria-label="Exempelflikar">
             <button type="button" role="tab" id="t1" aria-selected="true" aria-controls="p1">Beskrivning</button>
@@ -814,17 +952,19 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
           <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>★★★★☆ "Bra, men levereras långsamt." Bara en panel syns åt gången.</div>
           <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>Prova piltangenterna: ← och → flyttar mellan flikarna.</div>
         </div>
-      </div>
-      <div class="demo">
-        <h3>Dragspel</h3><span class="en">Accordion</span>
+  </div>
+  <div class="pat-try" data-demo="Dragspel">
+    <div class="pat-try-label">Prova</div>
+
         <div class="acc">
           <details open><summary>Vad är ett dragspel?</summary><p>Rubriker som fälls ut när man klickar. Bra för vanliga frågor (FAQ).</p></details>
           <details><summary>Varför används det på mobilen?</summary><p>Det sparar plats. Användaren ser alla rubriker och öppnar bara det som är intressant.</p></details>
           <details><summary>När ska man undvika det?</summary><p>När användaren behöver se allt innehåll samtidigt för att jämföra.</p></details>
         </div>
-      </div>
-      <div class="demo">
-        <h3>Modalfönster</h3><span class="en">Modal dialog</span>
+  </div>
+  <div class="pat-try" data-demo="Modalfönster">
+    <div class="pat-try-label">Prova</div>
+
         <p style="margin:0 0 .8rem;font-size:.94rem">Ett fönster som lägger sig ovanpå sidan och kräver ett svar innan man kan fortsätta.</p>
         <button type="button" class="chip primary" id="open-modal">Öppna modalfönstret</button>
         <dialog id="modal" aria-labelledby="modal-title">
@@ -832,13 +972,11 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
           <p>Resten av sidan är nedtonad bakom ett överlägg <span class="en">(overlay)</span>. Stäng med knappen eller Esc-tangenten.</p>
           <button type="button" class="chip primary" id="close-modal">Stäng</button>
         </dialog>
-      </div>
-    </div>
   </div>
-</section>
+</div>
 
 <!-- ============ ÖVA ============ -->
-<section class="block" id="ova">
+<section class="block" id="ova" data-sec="ova">
   <div class="wrap">
     <div class="sec-head">
       <h2>Öva</h2>
@@ -849,7 +987,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
       <h3>Hitta fem fel</h3>
       <p>Någon har gjort en slarvig version av Norrviks bibliotek. Den innehåller fem designfel. Klicka där du tror att ett fel finns. Varje omgång väljer nya fel, så du kan spela flera gånger.</p>
     </div>
-    <div class="controls">
+    <div class="controls" id="err-controls">
       <div class="ctrl-row">
         <span class="ctrl-label">Nivå</span>
         <div class="seg" role="group" aria-label="Nivå" id="err-level">
@@ -866,8 +1004,9 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     <div class="explorer">
       <div class="left">
         <div class="stage errstage" id="err-stage" aria-label="Slarvig version av exempelsidan. Klicka där du ser ett fel."><div class="scaler" id="err-scaler"></div></div>
+        <p class="ws-hint">Scrolla inne i sidan. Felen kan finnas var som helst, även längst ner.</p>
       </div>
-      <aside class="panel" id="err-panel" aria-live="polite"></aside>
+      <aside class="panel err-panel" id="err-panel" aria-live="polite"></aside>
     </div>
 
     <div class="sub-head" id="uppdrag">
@@ -886,7 +1025,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 </section>
 
 <!-- ============ ORDLISTA ============ -->
-<section class="block" id="ordlista">
+<section class="block" id="ordlista" data-sec="ordlista">
   <div class="wrap">
     <div class="sec-head">
       <h2>Ordlista</h2>
@@ -1131,7 +1270,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 
   // ---------- Hjälpare ----------
   const $ = id => document.getElementById(id);
-  const site = $("site"), panel = $("panel"), browser = $("browser"), stage = $("stage"), scaler = $("scaler");
+  const site = $("site"), panel = $("panel"), qpanel = $("qpanel"), wsPanel = $("ws-panel"), browser = $("browser"), stage = $("stage"), scaler = $("scaler");
   const allParts = () => Array.from(browser.querySelectorAll("[data-part]"));
   const isVisible = el => el.getClientRects().length > 0;
   const visibleParts = () => allParts().filter(isVisible);
@@ -1147,6 +1286,15 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 
   // ---------- Skalning av webbläsarfönstret ----------
   var curScale = 1, inputReady = false, inputMode = "mouse";
+  // Arbetsyta: på breda skärmar får exempelsidan ett fönster lika högt som skärmen och scrollar inuti,
+  // precis som en riktig webbläsare. Då syns verktygen, sidan och panelen samtidigt.
+  const wsMQ = window.matchMedia("(min-width: 1100px)");
+  const topnavEl = document.querySelector(".topnav");
+  function frameHeight() {
+    // Hela Utforska-vyn ska rymmas på skärmen utan att man scrollar sidan
+    const top = stage.getBoundingClientRect().top + window.scrollY;
+    return Math.max(360, Math.round(window.innerHeight - top - 40));
+  }
   function fit() {
     const avail = stage.clientWidth;
     if (!avail) return;
@@ -1154,13 +1302,78 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     browser.style.width = vpWidth + "px";
     scaler.style.width = vpWidth + "px";
     scaler.style.transform = `translateX(${Math.max(0, (avail - vpWidth * scale) / 2)}px) scale(${scale})`;
-    stage.style.height = Math.ceil(browser.offsetHeight * scale) + "px";
+    if (wsMQ.matches) {
+      const fh = frameHeight();
+      browser.classList.add("ws-frame");
+      browser.style.height = (fh / scale) + "px";
+      stage.style.height = fh + "px";
+      wsPanel.style.height = fh + "px";
+    } else {
+      browser.classList.remove("ws-frame");
+      browser.style.height = "";
+      wsPanel.style.height = "";
+      stage.style.height = Math.ceil(browser.offsetHeight * scale) + "px";
+    }
     curScale = scale;
     stage.scrollLeft = 0; stage.scrollTop = 0;
     if (inputReady) updateTargets();
   }
   if (window.ResizeObserver) { new ResizeObserver(fit).observe(stage); new ResizeObserver(fit).observe(browser); }
   window.addEventListener("resize", fit);
+  if (wsMQ.addEventListener) wsMQ.addEventListener("change", fit);
+  window.addEventListener("load", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function revealPart(el) {
+    if (!browser.classList.contains("ws-frame")) { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+    const sr = site.getBoundingClientRect(), er = el.getBoundingClientRect();
+    if (er.top >= sr.top && er.bottom <= sr.bottom) return;
+    const dy = (er.top - sr.top) - Math.max(8, (sr.height - er.height) / 2);
+    site.scrollBy({ top: dy / curScale, behavior: "smooth" });
+  }
+
+  // ---------- Flikar i panelen ----------
+  let wsReady = false;
+  const wsTabs = Array.from(wsPanel.querySelectorAll('[role="tab"]'));
+  function showTab(name, focus) {
+    // Under quizet är bara Quiz-fliken öppen, annars blandas utforskande och svar ihop
+    if (quiz && name !== "quiz") return;
+    wsTabs.forEach(t => {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on) { t.classList.remove("news"); if (focus) t.focus(); }
+    });
+    wsPanel.querySelectorAll("[data-panel]").forEach(p => { p.hidden = p.dataset.panel !== name; });
+    $("ws-body").scrollTop = 0;
+  }
+  function lockTabs(on) {
+    wsPanel.classList.toggle("quiz-lock", on);
+    wsTabs.forEach(t => {
+      if (t.dataset.tab === "quiz") return;
+      if (on) { t.setAttribute("aria-disabled", "true"); t.title = "Avsluta quizet först"; }
+      else { t.removeAttribute("aria-disabled"); t.removeAttribute("title"); }
+    });
+  }
+  function markNews(name) {
+    if (!wsReady) return;
+    const t = wsTabs.find(x => x.dataset.tab === name);
+    if (t && t.getAttribute("aria-selected") !== "true") t.classList.add("news");
+  }
+  wsTabs.forEach(t => t.addEventListener("click", () => {
+    if (quiz && t.dataset.tab !== "quiz") { showToast("Quizet pågår. Avsluta quizet för att använda de andra flikarna."); return; }
+    showTab(t.dataset.tab);
+  }));
+  wsPanel.querySelector('[role="tablist"]').addEventListener("keydown", e => {
+    const i = wsTabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+    let j = null;
+    if (quiz) return;
+    if (e.key === "ArrowRight") j = (i + 1) % wsTabs.length;
+    else if (e.key === "ArrowLeft") j = (i - 1 + wsTabs.length) % wsTabs.length;
+    else if (e.key === "Home") j = 0;
+    else if (e.key === "End") j = wsTabs.length - 1;
+    if (j == null) return;
+    e.preventDefault(); showTab(wsTabs[j].dataset.tab, true);
+  });
 
   function setWidth(w, fromSlider) {
     vpWidth = w;
@@ -1192,6 +1405,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
       <h3>${d.name} <span class="en">${d.en}</span> <span class="dev-badge" style="background:${d.color}">${d.range}</span></h3>
       <p>${lastDevice === "desk" ? "Här får allt plats. Dra reglaget åt vänster och se vad som händer när skärmen blir smalare." : "Så här har sidan anpassat sig jämfört med en bredare skärm:"}</p>
       <ul>${d.changes.map(([id, t]) => `<li>${partBtn(id)}<span>${esc(t)}</span></li>`).join("")}</ul>`;
+    markNews("resp");
   }
   function renderVarInfo() {
     const v = VARIANTS[variant];
@@ -1200,12 +1414,13 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
       <h3>${v.name}</h3>
       <p>${esc(v.desc)} Samma innehåll och samma delar, men formgivna på ett annat sätt.</p>
       <ul>${Object.entries(v.notes).map(([id, t]) => `<li>${partBtn(id)}<span>${esc(t)}</span></li>`).join("")}</ul>`;
+    markNews("var");
   }
-  document.querySelector(".infos").addEventListener("click", e => {
+  wsPanel.addEventListener("click", e => {
     const b = e.target.closest("[data-pick]"); if (!b || quiz) return;
     const el = allParts().find(x => x.dataset.part === b.dataset.pick && isVisible(x));
-    if (el) { select(el); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-    else { select(null); panel.innerHTML = `<div class="eyebrow">Syns inte just nu</div><h3 style="margin-top:.4rem">${esc(PARTS[b.dataset.pick].sv)}</h3><p>Den här delen är dold i det här läget. Det är just det som är poängen: på den här skärmbredden har den tagits bort för att spara plats.</p>`; }
+    if (el) { select(el); revealPart(el); }
+    else { select(null); showTab("del"); panel.innerHTML = `<div class="eyebrow">Syns inte just nu</div><h3 style="margin-top:.4rem">${esc(PARTS[b.dataset.pick].sv)}</h3><p>Den här delen är dold i det här läget. Det är just det som är poängen: på den här skärmbredden har den tagits bort för att spara plats.</p>`; }
   });
 
   // ---------- Varianter ----------
@@ -1227,6 +1442,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
       <h3 style="margin-top:.4rem">Klicka på exempelsidan</h3>
       <p>Varje del du klickar på visas här med svenskt och engelskt namn, en förklaring och hur delen beter sig på små skärmar.</p>
       <p>Exempelsidan har <strong>${ORDER.length}</strong> namngivna delar. Vissa syns bara i vissa skärmbredder.</p>
+      <div class="legend-mini"><span><i class="sw hover"></i>Blå ram: delen du pekar på</span><span><i class="sw sel"></i>Orange ram: delen du har valt</span></div>
       <div class="panel-nav"><span>Guidad tur</span><button type="button" data-go="start">Börja från toppen →</button></div>`;
   }
   function renderPart(id) {
@@ -1250,6 +1466,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     if (!el) { renderIntro(); return; }
     el.classList.add("is-sel");
     renderPart(el.dataset.part);
+    showTab("del");
   }
   function step(dir) {
     const seen = new Set();
@@ -1257,16 +1474,18 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     let i = selected ? list.findIndex(el => el.dataset.part === selected.dataset.part) : -1;
     i = dir === "start" ? 0 : (i + (dir === "next" ? 1 : -1) + list.length) % list.length;
     select(list[i]);
-    list[i].scrollIntoView({ block: "nearest", behavior: "smooth" });
+    revealPart(list[i]);
   }
-  panel.addEventListener("click", e => {
+  const onPanelClick = e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.go) step(b.dataset.go);
     if (b.dataset.opt != null) answer(b);
     if (b.dataset.quiz === "next") nextQuestion();
     if (b.dataset.quiz === "done") stopQuiz();
     if (b.dataset.quiz === "skip") skipQuestion();
-  });
+  };
+  panel.addEventListener("click", onPanelClick);
+  qpanel.addEventListener("click", onPanelClick);
 
   // ---------- Peka och klicka ----------
   let hoverEl = null;
@@ -1279,7 +1498,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
   });
   browser.addEventListener("mouseleave", () => { if (hoverEl) hoverEl.classList.remove("is-hover"); hoverEl = null; });
   browser.addEventListener("click", e => {
-    if (quiz) { e.preventDefault(); answerClick(e.target); return; }
+    if (quiz) { e.preventDefault(); showTab("quiz"); answerClick(e.target); return; }
     const el = e.target.closest("[data-part]");
     if (!el) return;
     e.preventDefault();
@@ -1356,6 +1575,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     quiz = { score: 0, n: 0, plan: shuffle(QPLAN.slice()), used: new Set(), lastPart: null, cats: {} };
     Object.keys(QCATS).forEach(k => { quiz.cats[k] = { r: 0, n: 0 }; });
     browser.classList.add("quiz-on"); quizBtn.textContent = "Avsluta quiz";
+    $("quiz-tab").classList.add("running"); showTab("quiz"); lockTabs(true);
     nextQuestion();
   }
   function stopQuiz() {
@@ -1363,12 +1583,13 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     if (hoverEl) { hoverEl.classList.remove("is-hover"); hoverEl = null; }
     browser.classList.remove("quiz-on");
     const s = quiz; quiz = null; quizBtn.textContent = "Starta quiz";
+    $("quiz-tab").classList.remove("running"); lockTabs(false); toast.hidden = true;
     const rows = Object.entries(s.cats).filter(([, c]) => c.n).map(([k, c]) =>
       `<li><span>${QCATS[k].name}</span><span class="qbar"><i style="width:${Math.round(100 * c.r / c.n)}%"></i></span><b>${c.r}/${c.n}</b></li>`).join("");
     const weak = Object.entries(s.cats).filter(([, c]) => c.n && c.r / c.n < .67).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n)[0];
     const verdict = s.n < QUIZ_LEN ? `Du svarade på ${s.n} av ${QUIZ_LEN} frågor. Tryck på Starta quiz för en ny omgång.`
       : s.score / s.n >= .8 ? "Starkt! Du kan både delarna och tänka som en användare." : "Bra försök. Prova igen, gärna i ett annat utseende eller en annan skärmbredd.";
-    panel.innerHTML = `<div class="eyebrow">Quiz avslutat</div><h3 style="margin-top:.4rem">${s.score} av ${s.n} rätt</h3><p>${verdict}</p>
+    qpanel.innerHTML = `<div class="eyebrow">Quiz avslutat</div><h3 style="margin-top:.4rem">${s.score} av ${s.n} rätt</h3><p>${verdict}</p>
       ${rows ? `<ul class="qres">${rows}</ul>` : ""}
       ${weak ? `<div class="note"><strong>Repetera: ${QCATS[weak[0]].name}</strong>${esc(QCATS[weak[0]].more)} <a href="${QCATS[weak[0]].href}">Gå dit →</a></div>` : ""}
       <div class="panel-nav"><span>Guidad tur</span><button type="button" data-go="start">Börja från toppen →</button></div>`;
@@ -1389,7 +1610,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     const nested = new Set(allParts().filter(el => mine.some(m => m !== el && (m.contains(el) || el.contains(m)))).map(el => el.dataset.part));
     const opts = shuffle([id, ...shuffle(ORDER.filter(x => x !== id && !nested.has(x))).slice(0, 3)]);
     target.classList.add("is-quiz");
-    target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    revealPart(target);
     return { cat: "delar", kind: "mc", title: `Vad heter den markerade delen ${lang === "sv" ? "på svenska" : "på engelska"}?`,
       opts: opts.map(o => ({ key: o, label: PARTS[o][lang] })), correct: id,
       explain: `<strong>${esc(PARTS[id].sv)}</strong> <span class="en">(${esc(PARTS[id].en)})</span>. ${esc(PARTS[id].desc)}`,
@@ -1436,7 +1657,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     else if (cat === "mon") q = qPattern();
     else q = qMC(cat);
     quiz.q = q; quiz.answered = false;
-    panel.innerHTML = `
+    qpanel.innerHTML = `
       <div class="eyebrow">Quiz · Fråga ${quiz.n + 1} av ${QUIZ_LEN} · <span class="score">${quiz.score} rätt</span></div>
       <div class="qcat">${QCATS[q.cat].name}${q.tf ? " · Sant eller falskt?" : ""}</div>
       ${q.persona ? `<div class="qperson"><span class="qavatar" aria-hidden="true">${esc(q.persona[0])}</span><span>${esc(q.persona)}</span></div>` : ""}
@@ -1451,8 +1672,8 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     const c = quiz.cats[quiz.q.cat]; c.n++;
     if (ok) { quiz.score++; c.r++; }
     if (hoverEl) { hoverEl.classList.remove("is-hover"); hoverEl = null; }
-    panel.querySelector(".score").textContent = `${quiz.score} rätt`;
-    const skip = panel.querySelector("[data-quiz=skip]"); if (skip) skip.closest(".panel-nav").remove();
+    qpanel.querySelector(".score").textContent = `${quiz.score} rätt`;
+    const skip = qpanel.querySelector("[data-quiz=skip]"); if (skip) skip.closest(".panel-nav").remove();
     const last = quiz.n >= QUIZ_LEN;
     $("quiz-fb").innerHTML = `
       <div class="feedback ${ok ? "ok" : "no"}">${ok ? "Rätt!" : "Inte riktigt."}</div>
@@ -1462,14 +1683,14 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
   function answer(b) {
     if (quiz.answered || quiz.q.kind !== "mc") return;
     const ok = b.dataset.opt === quiz.q.correct;
-    panel.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (x.dataset.opt === quiz.q.correct) x.classList.add("right"); });
+    qpanel.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (x.dataset.opt === quiz.q.correct) x.classList.add("right"); });
     if (!ok) b.classList.add("wrong");
     finishAnswer(ok);
   }
   function showAccepted() {
     const els = visIn(quiz.q.accept);
     els.forEach(el => el.classList.add("is-quiz"));
-    if (els[0]) els[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (els[0]) revealPart(els[0]);
   }
   function answerClick(target) {
     if (!quiz || quiz.answered || quiz.q.kind !== "click") return;
@@ -1499,7 +1720,16 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
       <dl><dt>Används när</dt><dd>${esc(p.when)}</dd><dt>Tänk på</dt><dd>${esc(p.tip)}</dd></dl></article>`;
   }
   $("resp-cards").innerHTML = RESP.map(p => cardHtml(p, "")).join("");
-  function renderPatterns(cat) { $("patterns").innerHTML = PATTERNS.filter(p => cat === "all" || p.cat === cat).map(p => cardHtml(p, CATS[p.cat])).join(""); }
+  // Demokomponenterna flyttas in i sina mönsterkort (samma element, så att lyssnarna följer med)
+  const demoEls = Array.from(document.querySelectorAll("#demo-holder .pat-try"));
+  function renderPatterns(cat) {
+    demoEls.forEach(d => $("demo-holder").appendChild(d));
+    $("patterns").innerHTML = PATTERNS.filter(p => cat === "all" || p.cat === cat).map(p => cardHtml(p, CATS[p.cat])).join("");
+    demoEls.forEach(d => {
+      const card = Array.from($("patterns").querySelectorAll(".pat")).find(c => c.querySelector("h3").textContent === d.dataset.demo);
+      if (card) { card.classList.add("has-try"); card.appendChild(d); }
+    });
+  }
   $("filters").innerHTML = Object.entries(CATS).map(([k, v]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === "all"}">${v}</button>`).join("");
   $("filters").addEventListener("click", e => {
     const b = e.target.closest("[data-cat]"); if (!b) return;
@@ -1507,7 +1737,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     renderPatterns(b.dataset.cat);
   });
   renderPatterns("all");
-  $("try-resp").onclick = () => { setWidth(1280); $("utforska").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("vp").focus({ preventScroll: true }), 500); };
+  $("try-resp").onclick = () => { go("utforska"); setWidth(1280); showTab("resp"); setTimeout(() => $("vp").focus({ preventScroll: true }), 300); };
 
   // ---------- Flikar ----------
   const tabs = Array.from(document.querySelectorAll("#tabs [role=tab]"));
@@ -1580,35 +1810,46 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     const summary = inputMode + "|" + site.classList.contains("coarse") + "|" + results.map(r => r.label + r.w + "x" + r.h).join(",");
     if (force || summary !== lastSummary) { lastSummary = summary; renderInputInfo(results); }
   }
+  // Automatisk gissning: webbläsaren kan tala om ifall huvudpekaren är exakt (mus, styrplatta) eller grov (finger)
+  let autoInput = null;
+  function guessNote() {
+    if (!autoInput || autoInput !== inputMode) return "";
+    const what = autoInput === "touch" ? "ett finger på en pekskärm" : "en mus eller styrplatta";
+    return `<div class="note auto-guess"><strong>Vi gissade</strong>Din enhet säger att den främst styrs med ${what}, så sidan startade i det här läget. Webbläsaren kan nämligen fråga om pekaren är exakt <span class="en">(fine pointer)</span> eller grov <span class="en">(coarse pointer)</span>. Riktiga webbplatser använder samma fråga för att göra knappar större på pekskärmar. Byt själv om gissningen är fel.</div>`;
+  }
   function renderInputInfo(results) {
     const box = $("input-info");
     if (inputMode === "mouse") {
-      box.innerHTML = `<div class="eyebrow">Inmatning</div><h3>Mus <span class="en">Mouse · fine pointer</span></h3>
+      box.innerHTML = `<div class="eyebrow">Inmatning</div><h3>Mus <span class="en">Mouse · fine pointer</span></h3>${guessNote()}
         <p>En muspekare träffar exakt och kan hovra, alltså visa saker när man håller pekaren över något. Byt till <strong>Finger</strong> ovanför exempelsidan för att se vilka klickytor som blir svåra att träffa.</p>
         <p>Skärmbredd och inmatning hänger inte ihop. En surfplatta kan ha mus och tangentbord, och många bärbara datorer har pekskärm.</p>`;
       return;
     }
     const coarse = site.classList.contains("coarse");
     const small = results.filter(r => r.small);
-    box.innerHTML = `<div class="eyebrow">Inmatning</div><h3>Finger <span class="en">Touch · coarse pointer</span></h3>
+    box.innerHTML = `<div class="eyebrow">Inmatning</div><h3>Finger <span class="en">Touch · coarse pointer</span></h3>${guessNote()}
       <p>${coarse ? "Sidan är anpassad för finger: klickytorna har vuxit och fått mer luft emellan, medan layouten i övrigt är densamma. Det kallas att anpassa för en grov pekare (coarse pointer)." : "Ett finger täcker ungefär en centimeter av skärmen. Rödrandiga ytor är mindre än 44 × 44 punkter, en vanlig minsta storlek för pekskärm. Hover finns inte, så inget markeras när du för markören över sidan."}</p>
       <p><strong>${small.length} av ${results.length}</strong> typer av klickytor är för små${small.length ? ":" : ". Bra!"}</p>
       ${small.length ? `<ul>${small.map(r => `<li><button type="button" data-pick="${r.id}">${esc(r.label)}</button><span>${r.w} × ${r.h} px</span></li>`).join("")}</ul>` : ""}
       ${!coarse && small.length ? `<p style="margin-top:.6rem">Tryck på <strong>Anpassa för finger</strong> för att se hur sidan kan ändras.</p>` : ""}`;
   }
   function setInput(m) {
+    // Byter något annat än gissningen läget gäller inte gissningen längre
+    if (autoInput && m !== autoInput) { autoInput = null; $("auto-badge").hidden = true; toast.hidden = true; }
     inputMode = m;
     pressed(["in-mouse", "in-touch"], "in-" + m);
     const t = m === "touch";
     browser.classList.toggle("touch-on", t);
     stage.classList.toggle("touch", t);
     $("coarse-toggle").hidden = !t;
+    if (wsReady) showTab("ink");
     if (!t) { site.classList.remove("coarse"); $("coarse-toggle").setAttribute("aria-pressed", "false"); finger.classList.remove("on"); }
     if (hoverEl) { hoverEl.classList.remove("is-hover"); hoverEl = null; }
     requestAnimationFrame(() => { fit(); updateTargets(true); if (selected && !quiz) renderPart(selected.dataset.part); });
   }
-  $("in-mouse").onclick = () => setInput("mouse");
-  $("in-touch").onclick = () => setInput("touch");
+  const manualInput = m => { autoInput = null; $("auto-badge").hidden = true; setInput(m); };
+  $("in-mouse").onclick = () => manualInput("mouse");
+  $("in-touch").onclick = () => manualInput("touch");
   $("coarse-toggle").onclick = () => {
     const on = site.classList.toggle("coarse");
     $("coarse-toggle").setAttribute("aria-pressed", String(on));
@@ -1632,7 +1873,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     });
     if (hits.length >= 2) showToast(`Fingret täckte ${hits.length} klickytor samtidigt. Risk för feltryck!`);
   });
-  $("try-touch").onclick = () => { setInput("touch"); $("utforska").scrollIntoView({ behavior: "smooth" }); };
+  $("try-touch").onclick = () => { go("utforska"); setWidth(375); setInput("touch"); };
   $("touch-cards").innerHTML = TOUCHC.map(p => cardHtml(p, "")).join("");
 
   // ---------- Träffa målen ----------
@@ -1785,7 +2026,17 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     errScale = Math.min(1, avail / w);
     errBrowser.style.width = w + "px"; errScaler.style.width = w + "px";
     errScaler.style.transform = `translateX(${Math.max(0, (avail - w * errScale) / 2)}px) scale(${errScale})`;
-    errStage.style.height = Math.ceil(errBrowser.offsetHeight * errScale) + "px";
+    if (wsMQ.matches) {
+      // Samma fönster som i Utforska: lika högt som skärmen, scrollar inuti
+      const navH = topnavEl ? topnavEl.offsetHeight : 0;
+      const fh = Math.max(360, Math.round(window.innerHeight - navH - 12 - $("err-controls").offsetHeight - 16 - 40));
+      errBrowser.classList.add("ws-frame");
+      errBrowser.style.height = (fh / errScale) + "px";
+      errStage.style.height = fh + "px"; errPanel.style.height = fh + "px";
+    } else {
+      errBrowser.classList.remove("ws-frame"); errBrowser.style.height = ""; errPanel.style.height = "";
+      errStage.style.height = Math.ceil(errBrowser.offsetHeight * errScale) + "px";
+    }
   }
   if (window.ResizeObserver) { new ResizeObserver(fitErr).observe(errStage); new ResizeObserver(fitErr).observe(errScaler); }
   window.addEventListener("resize", fitErr);
@@ -1878,19 +2129,19 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
   });
   function gotoPart(id) {
     if (quiz) stopQuiz();
-    $("utforska").scrollIntoView({ behavior: "smooth" });
+    go("utforska");
     const el = allParts().find(x => x.dataset.part === id && isVisible(x));
     if (el) select(el);
-    else { select(null); panel.innerHTML = `<div class="eyebrow">Syns inte just nu</div><h3 style="margin-top:.4rem">${esc(PARTS[id].sv)}</h3><p>Den här delen syns inte i den nuvarande skärmbredden. Dra reglaget för att hitta den.</p>`; }
+    else { select(null); showTab("del"); panel.innerHTML = `<div class="eyebrow">Syns inte just nu</div><h3 style="margin-top:.4rem">${esc(PARTS[id].sv)}</h3><p>Den här delen syns inte i den nuvarande skärmbredden. Dra reglaget för att hitta den.</p>`; }
   }
   errPanel.addEventListener("click", e => { const b = e.target.closest("[data-goto]"); if (b) gotoPart(b.dataset.goto); });
   newRound();
 
   // ---------- Öva: Uppdrag ----------
-  const goUtforska = () => $("utforska").scrollIntoView({ behavior: "smooth" });
+  const goUtforska = () => go("utforska");
   const TASKS = [
     { id: "bp", title: "Hitta brytpunkterna", text: "Dra reglaget långsamt från 1440 till 320 px. Vid vilka bredder hoppar layouten? Skriv ner tre saker som ändras vid varje hopp.",
-      btn: "Gå till reglaget", act: () => { setWidth(1440); goUtforska(); setTimeout(() => $("vp").focus({ preventScroll: true }), 500); },
+      btn: "Gå till reglaget", act: () => { goUtforska(); setWidth(1440); showTab("resp"); setTimeout(() => $("vp").focus({ preventScroll: true }), 500); },
       answer: "Vid 1000 px: sökfältet krymper till en ikon, korten går från tre till två kolumner och sidofältet flyttar under innehållet. Vid 620 px: toppfältet försvinner, menyn göms bakom en hamburgermeny, toppbilden tas bort och korten läggs i en kolumn." },
     { id: "gone", title: "Vart tog det vägen?", text: "Ställ in Mobil. Vilka delar har försvunnit, och var hittar man deras innehåll nu? Tryck på hamburgermenyn.",
       btn: "Visa mobilläget", act: () => { setWidth(375); goUtforska(); },
@@ -1899,19 +2150,19 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
       btn: "Gå till exempelsidan", act: () => { setWidth(1280); goUtforska(); },
       answer: "Nyhetsbrevets fält har bara platshållartext och ingen synlig etikett. Cookie-bannern har bara \"Jag förstår\" och ingen Neka-knapp. Diskutera: kakor som krävs för att sidan ska fungera behöver faktiskt inget samtycke. Är bannern då fel?" },
     { id: "looks", title: "Fyra utseenden, samma delar", text: "Välj en del, till exempel sidhuvudet eller korten, och jämför den i alla fyra utseenden. Beskriv skillnaderna med orden typsnitt, färg, form och luft.",
-      btn: "Gå till utseendena", act: goUtforska,
+      btn: "Gå till utseendena", act: () => { goUtforska(); showTab("var"); },
       answer: "Exempel för sidhuvudet. Klassisk: logotyp till vänster och meny i mitten. Minimal: mycket luft och en understruken aktiv länk utan färg. Lekfull: centrerat, runda menyknappar och tjocka konturer. Magasin: mörkt, kursiv logotyp och meny i versaler med extra luft mellan bokstäverna." },
     { id: "finger", title: "För små för fingret", text: "Välj Finger och Mobil. Vilka klickytor blir röda? Tryck sedan på Anpassa för finger. Vad ändrades, och vad är priset för att knapparna blir större?",
-      btn: "Visa fingerläget", act: () => { setWidth(375); setInput("touch"); goUtforska(); },
+      btn: "Visa fingerläget", act: () => { goUtforska(); setWidth(375); setInput("touch"); },
       answer: "Bland annat logotypen, hamburgermenyn, brödsmulorna, sidnumreringen, prenumerera-knappen och de sociala ikonerna är under 44 punkter höga. Efter anpassningen är alla minst 44 × 44. Priset är att allt tar mer plats, så sidan blir längre och mindre syns på en gång." },
     { id: "game", title: "Träffa målen", text: "Spela Träffa målen i fingerläget, tio tryck på varje storlek. Vid vilken storlek börjar du missa? Jämför med 44 px-regeln.",
-      btn: "Gå till spelet", act: () => document.querySelector(".game").scrollIntoView({ behavior: "smooth", block: "center" }),
+      btn: "Gå till spelet", act: () => go("spel"),
       answer: "De flesta missar ofta på 16 och 24 px och träffar nästan alltid på 44 och 56 px. Det är därför riktlinjerna säger minst 44–48 punkter för pekskärm." },
     { id: "quiz", title: "Quizet", text: "Gör en hel omgång på tio frågor. Frågorna blandar sidans delar, användarna, responsivitet, mönster och mus eller finger. Byt sedan till mobilläget och gör en omgång till. Målet är minst 8 rätt.",
       btn: "Starta quizet", act: () => { goUtforska(); if (!quiz) startQuiz(); },
       answer: "Quizet rättar själv och visar på slutet hur det gick inom varje område. Det område du fick minst rätt på är det du ska repetera först." },
     { id: "errors", title: "Hitta fem fel, alla nivåer", text: "Klara Lätt, Svårare och Mobil i Hitta fem fel. Försök utan ledtrådar och med högst två missar per omgång.",
-      btn: "Gå till Hitta fem fel", act: () => $("fel").scrollIntoView({ behavior: "smooth" }),
+      btn: "Gå till Hitta fem fel", act: () => go("err-controls"),
       answer: "Facit finns i spelet. Läs förklaringen till varje fel: de bygger på samma regler som tipsen i Utforska." },
     { id: "real", home: true, title: "Analysera en riktig webbplats", text: "Öppna en webbplats du använder ofta, till exempel kommunens, en webbutik eller en tidning. Hitta minst tio av delarna från exempelsidan och skriv ner vad de heter. Gör sedan fönstret smalt och anteckna vad som händer.",
       answer: "Tips: ta skärmbilder i bred och smal storlek och skriv delarnas namn direkt på bilderna." },
@@ -1948,16 +2199,101 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
   });
   $("ova").addEventListener("click", e => {
     const b = e.target.closest("[data-act]"); if (!b) return;
-    const t = TASKS.find(x => x.id === b.dataset.act); if (t && t.act) t.act();
+    const t = TASKS.find(x => x.id === b.dataset.act); if (!t || !t.act) return;
+    t.act();
+    // Uppdrag som leder till exempelsidan följer med dit, så att man inte tappar uppgiften
+    if (document.body.dataset.view === "utforska") showTaskBanner(t); else hideTaskBanner();
+  });
+
+  // ---------- Uppdragsremsa i Utforska ----------
+  const banner = $("task-banner");
+  let bannerTask = null;
+  function taskNo(t) { return TASKS.filter(x => !!x.home === !!t.home).indexOf(t) + 1; }
+  function showTaskBanner(t) {
+    bannerTask = t;
+    banner.innerHTML = `
+      <div class="tb-main">
+        <div class="tb-head"><span class="cat">Uppdrag ${taskNo(t)}</span><b>${esc(t.title)}</b></div>
+        <p>${esc(t.text)}</p>
+        <details><summary>Visa svar</summary><p>${esc(t.answer)}</p></details>
+      </div>
+      <div class="tb-actions">
+        <label class="task-check"><input type="checkbox" data-bcheck${tDone[t.id] ? " checked" : ""}> Klar</label>
+        <button type="button" class="chip" data-bback>← Tillbaka till uppdragen</button>
+        <button type="button" class="tb-close" data-bclose aria-label="Stäng uppdraget">×</button>
+      </div>`;
+    banner.hidden = false; document.body.classList.add("has-task");
+    requestAnimationFrame(fit);
+  }
+  function hideTaskBanner() {
+    if (banner.hidden) return;
+    banner.hidden = true; bannerTask = null; banner.innerHTML = ""; document.body.classList.remove("has-task");
+    requestAnimationFrame(fit);
+  }
+  banner.addEventListener("change", e => {
+    if (!e.target.matches("[data-bcheck]") || !bannerTask) return;
+    if (e.target.checked) tDone[bannerTask.id] = true; else delete tDone[bannerTask.id];
+    saveTasks(); renderTasks();
+  });
+  banner.addEventListener("click", e => {
+    if (e.target.closest("[data-bclose]")) { hideTaskBanner(); return; }
+    if (e.target.closest("[data-bback]") && bannerTask) {
+      const id = bannerTask.id;
+      hideTaskBanner();
+      go("uppdrag");
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const card = document.querySelector(`.task[data-task="${id}"]`);
+        if (card) { card.scrollIntoView({ block: "center", behavior: "instant" }); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+      }));
+    }
   });
   $("task-reset").onclick = () => { tDone = {}; saveTasks(); renderTasks(); };
   renderTasks();
+
+  // ---------- Vyer ----------
+  // Menyn byter vy i stället för att scrolla genom en lång sida.
+  const VIEWS = ["utforska", "lar", "ova", "ordlista"];
+  function viewOf(el) { const s = el && el.closest("[data-sec]"); return s ? s.dataset.sec : "utforska"; }
+  function setView(v) {
+    if (document.body.dataset.view === v) return false;
+    document.body.dataset.view = v;
+    document.querySelectorAll("#views-nav a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    window.dispatchEvent(new Event("resize"));
+    return true;
+  }
+  function go(id, push) {
+    const el = (id && document.getElementById(id)) || $("utforska");
+    const v = viewOf(el);
+    if (v !== "utforska" && quiz) stopQuiz();
+    setView(v);
+    if (push !== false) { const hash = "#" + (el.id || v); if (location.hash !== hash) history.pushState(null, "", hash); }
+    requestAnimationFrame(() => {
+      if (VIEWS.includes(el.id) || v === "utforska") window.scrollTo({ top: 0, behavior: "instant" });
+      else el.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || a.closest(".site")) return;
+    const id = a.getAttribute("href").slice(1); if (!id || !document.getElementById(id)) return;
+    e.preventDefault(); go(id);
+  });
+  window.addEventListener("popstate", () => go(location.hash.slice(1), false));
 
   // ---------- Start ----------
   applyLabels();
   renderIntro();
   renderVarInfo();
   setWidth(window.innerWidth < 700 ? 375 : 1060);
+  if (window.matchMedia) {
+    autoInput = matchMedia("(pointer: coarse)").matches ? "touch" : "mouse";
+    $("auto-badge").hidden = false;
+    if (autoInput === "touch") setInput("touch");
+    setTimeout(() => autoInput && showToast(`Vi gissade att du använder ${autoInput === "touch" ? "finger" : "mus"}. Byt under Inmatning om det är fel.`), 600);
+  }
   updateTargets(true);
+  showTab("del");
+  wsReady = true;
+  { const id = location.hash.slice(1), el = id && document.getElementById(id);
+    setView(viewOf(el)); if (el && viewOf(el) !== "utforska") requestAnimationFrame(() => el.scrollIntoView({ block: "start" })); }
 })();
 </script>
