@@ -327,7 +327,8 @@ section.block { padding-block: 2.2rem; }
 
 /* ---------- Responsivt: surfplatta (≤ 1000 px) ---------- */
 @container site (max-width: 1000px) {
-  .site .s-search { min-width: 0; width: 32px; height: 32px; padding: 0; justify-content: center; }
+  .site .s-search { min-width: 0; width: 32px; height: 32px; padding: 0; justify-content: center; flex-shrink: 0; }
+  .site.v-mag .s-nav a { letter-spacing: .04em; padding-inline: 6px; }
   .site .s-search .ph { display: none; }
   .site .s-nav a { padding: 6px 7px; font-size: 13px; }
   .site .s-body { grid-template-columns: 1fr; }
@@ -1533,8 +1534,14 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
     { who: "Mira, 24, nyinflyttad", task: "vill öva på att prata svenska med andra.", accept: ".s-card:nth-child(2)", explain: "Kortet om Språkcafé. Rubriken på kortet säger direkt vad det handlar om, så Mira behöver inte läsa allt för att hitta rätt." },
     { who: "Erik, 52", task: "letar efter en viss deckare och vill se om den finns inne.", accept: ".s-search, .s-burger, .s-mobilemenu", explain: "Sökfältet. Den som vet vad den letar efter söker hellre än klickar runt i menyn. På mobil ligger sök i hamburgermenyn." },
     { who: "Leila, 38", task: "vill ringa biblioteket och fråga om en försenad bok.", accept: ".s-footer, .s-topbar", explain: "Telefonnumret står i sidfoten, och länken Kontakt finns i toppfältet. Användare som inte hittar något scrollar ofta ner till sidfoten." },
-    { who: "Anna, 70", task: "vill se alla höstens evenemang, inte bara nästa veckas.", accept: ".s-cta, .s-pages", explain: "Uppmaningsknappen Se alla evenemang, eller sidnumreringen under korten. Huvudknappen ska leda till det de flesta besökare på sidan vill göra." },
+    { who: "Anna, 70", task: "vill se alla höstens evenemang, inte bara nästa veckas.", accept: ".s-cta, .s-pages, .s-nav, .s-crumbs, .s-burger, .s-mobilemenu", explain: "Uppmaningsknappen Se alla evenemang är den tydligaste vägen. Sidnumreringen under korten och Evenemang i menyn eller brödsmulorna fungerar också. Huvudknappen ska leda till det de flesta besökare på sidan vill göra." },
     { who: "Tom, turist från Skottland", task: "vill läsa sidan på engelska.", accept: ".s-topbar, .s-burger, .s-mobilemenu", explain: "In English finns i toppfältet, och på mobil i hamburgermenyn. Språkval placeras ofta högst upp, eftersom den som inte förstår språket inte läser vidare." },
+    { who: "Olle, 58", task: "vill åka till biblioteket och behöver adressen.", accept: ".s-footer", explain: "Adressen står under Besök oss i sidfoten. Kontaktuppgifter i sidfoten är en vana som användare litar på." },
+    { who: "Fatima, 34", task: "vill veta vilken tid författarsamtalet med Lina Berg börjar.", accept: ".s-card:nth-child(1)", explain: "Tiden står i kortets metadata: Tis 10 nov · 18.00. Datum och tid överst på kortet gör att man kan jämföra evenemang snabbt." },
+    { who: "Hanna, 33, har en dotter på fyra år", task: "vill hitta något att göra på lördag förmiddag.", accept: ".s-card:nth-child(3)", explain: "Sagostunden lördag 10.30 för 3–6 år. Både dagen och åldern står på kortet, så Hanna ser direkt att det passar." },
+    { who: "Elsa, 41", task: "vill logga in och se när hennes lånade böcker ska lämnas tillbaka.", accept: ".s-topbar", explain: "Logga in finns i toppfältet. Små hjälplänkar som inloggning och språk samlas ofta där, högst upp till höger." },
+    { who: "Viktor, 27", task: "vill följa biblioteket på Instagram.", accept: ".s-social", explain: "De sociala ikonerna i sidfoten. Användare letar efter dem längst ner, och ikonerna känns igen utan text." },
+    { who: "Maja, 35", task: "undrar vad biblioteket gör med hennes personuppgifter.", accept: ".s-footer", explain: "Personuppgifter finns under Om webbplatsen i sidfoten. Juridisk information och tillgänglighet placeras nästan alltid där." },
     { who: "Noor, 16", task: "har klickat sig långt in på webbplatsen och vill tillbaka till startsidan.", accept: ".s-logo, .s-crumbs, .s-nav, .s-burger, .s-mobilemenu", explain: "Logotypen leder nästan alltid till startsidan, och Hem finns både i brödsmulorna och i menyn. Användare förväntar sig det, så bryt inte mot vanan." }
   ];
   const MC = {
@@ -1546,23 +1553,34 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
       { q: "En förskola ska göra en sida för föräldrar och barn. Vilket av exempelsidans utseenden passar bäst som inspiration?", a: "Lekfull", w: ["Magasin", "Minimal", "Klassisk"], ex: "Lekfull har starka färger, runda former och en glad ton. Utseendet ska passa målgruppen och känslan verksamheten vill ge." },
       { q: "Någon klickar på en annons om Språkcafé. Vad vill hen se först när sidan öppnas?", a: "När och var språkcaféet är och hur man kommer dit", w: ["Bibliotekets alla öppettider", "En lista med alla evenemang", "Bibliotekets logotyp i stort format"], ex: "Den som kommer från en annons har redan en fråga. En landningssida ska svara på just den direkt." },
       { q: "Vad behöver en besökare som öppnar sidan i mobilen på väg till biblioteket oftast?", a: "Öppettider, adress och telefonnummer snabbt", w: ["Långa texter om evenemangen", "Bilder i högsta upplösning", "Nyhetsbrevet"], ex: "Användarens situation påverkar vad som är viktigast. På väg någonstans vill man ha snabba fakta." },
+      { q: "Leila hittade inte telefonnumret och gav upp. Hur tar man bäst reda på sådana problem?", a: "Låter riktiga användare lösa uppgifter och ser var de fastnar", w: ["Frågar designern om sidan är bra", "Räknar hur många färger sidan har", "Jämför med andra bibliotek logotyper"], ex: "Det kallas användartest. Fem testpersoner räcker ofta för att hitta de största problemen." },
+      { q: "Vad är en persona?", a: "En påhittad men realistisk användare som representerar en målgrupp", w: ["En riktig kund som har skrivit en recension", "Den som äger webbplatsen", "Bilden högst upp på startsidan"], ex: "Ahmed, Sara och Mira i quizet är personas. De hjälper dig att tänka på verkliga behov i stället för på dig själv." },
+      { q: "Nyhetsbrevets fält har bara platshållartexten din@epost.se och ingen etikett. Vem drabbas mest?", a: "Den som använder skärmläsare och den som glömt vad fältet gällde", w: ["Ingen, platshållartexten räcker", "Bara den som använder mus", "Bara den som använder dator"], ex: "Platshållartexten försvinner när man börjar skriva och läses inte alltid upp av skärmläsare. En synlig etikett ovanför fältet hjälper alla." },
+      { q: "Mira är ny i Sverige och läser svenska långsamt. Vad hjälper henne mest?", a: "Korta meningar och vanliga ord", w: ["Långa stycken med många detaljer", "Text inuti bilder", "Bibliotekets egna fackord"], ex: "Klarspråk hjälper alla, men särskilt den som läser på ett nytt språk eller har lässvårigheter." },
+      { q: "Varför ska en länk heta Se alla evenemang i stället för Klicka här?", a: "Användaren förstår vart länken leder innan hen klickar", w: ["Det blir färre ord på sidan", "Länkar får inte vara längre än två ord", "Det ser modernare ut"], ex: "Många skummar sidan och letar efter länkar. Skärmläsare kan också lista alla länkar, och då säger tio Klicka här ingenting." },
       { q: "Varför står uppmaningsknappen högt upp i hero-sektionen?", a: "För att de flesta besökare vill göra just det", w: ["För att den ska synas minst", "För att logotypen ska få plats", "För att den inte ska störa texten"], ex: "Det viktigaste valet placeras där användaren tittar först, och får mest visuell vikt." }
     ],
     resp: [
       { q: "Vad händer med sidofältet på exempelsidan när skärmen blir smal?", a: "Det hamnar under huvudinnehållet", w: ["Det försvinner helt", "Det flyttas in i hamburgermenyn", "Det blir smalare och ligger kvar bredvid"], ex: "Stapling: kolumner som ligger bredvid varandra läggs under varandra på smala skärmar." },
       { q: "Vid vilken bredd byter exempelsidan till mobilläge?", a: "620 pixlar", w: ["375 pixlar", "1000 pixlar", "1440 pixlar"], ex: "Exempelsidan har två brytpunkter: 620 och 1000 pixlar. Varje webbplats väljer sina egna." },
       { q: "Vad är en brytpunkt?", a: "Skärmbredden där layouten ändras", w: ["Den minsta skärm som sidan fungerar på", "Platsen där texten bryts till en ny rad", "Den del av sidan som syns utan att scrolla"], ex: "Brytpunkter läggs där innehållet börjar se trångt ut, inte efter specifika telefonmodeller." },
-      { q: "Varför tas toppbilden bort på mobil?", a: "Så att rubriken och knappen syns direkt", w: ["För att bilder inte fungerar på mobil", "För att bilden blir för skarp", "För att mobiler inte kan visa foton"], ex: "Innehållsprioritering: på en liten skärm måste man välja vad användaren ska se först." },
+      { q: "I utseendet Klassisk försvinner toppbilden på mobil. Varför?", a: "Så att rubriken och knappen syns direkt", w: ["För att bilder inte fungerar på mobil", "För att bilden blir för skarp", "För att mobiler inte kan visa foton"], ex: "Innehållsprioritering: på en liten skärm måste man välja vad användaren ska se först." },
       { q: "Vad betyder mobil först?", a: "Man designar för den minsta skärmen först", w: ["Sidan visas bara på mobil", "Mobilversionen byggs sist", "Mobilen får mer innehåll än datorn"], ex: "Att börja med mobilen tvingar fram prioritering: vad behöver användaren verkligen?" },
-      { q: "Hur många kolumner har kortrutnätet på surfplatta?", a: "Två", w: ["En", "Tre", "Fyra"], ex: "Tre kolumner på dator, två på surfplatta och en på mobil." },
+      { q: "Hur många kolumner har kortrutnätet på surfplatta i utseendet Klassisk?", a: "Två", w: ["En", "Tre", "Fyra"], ex: "Tre kolumner på dator, två på surfplatta och en på mobil. Andra utseenden kan göra annorlunda: Magasin visar korten i en lista." },
+      { q: "Vad händer med huvudmenyn på exempelsidan i mobilläget?", a: "Den göms bakom en hamburgermeny", w: ["Den flyttas till sidfoten", "Den tas bort utan ersättning", "Den blir dubbelt så stor"], ex: "Menyn får inte plats på bredden, så den fälls ut när man trycker på hamburgermenyn. Innehållet finns kvar, bara på en annan plats." },
+      { q: "Vad händer med sökfältet på exempelsidan på surfplatta?", a: "Det krymper till en ikon", w: ["Det försvinner helt", "Det blir bredare", "Det flyttas till sidfoten"], ex: "Förstoringsglaset känns igen utan text, så sökfältet kan krympa och ändå gå att hitta." },
+      { q: "Någon vrider mobilen till liggande läge. Vad gör en responsiv sida?", a: "Anpassar sig till den nya bredden", w: ["Ingenting, layouten är låst", "Visar datorversionen", "Laddar om sidan från början"], ex: "En responsiv sida följer bredden på skärmen, oavsett om bredden ändras av en ny enhet eller av att man vrider den." },
       { q: "Vad betyder flytande layout?", a: "Ytorna växer och krymper mjukt med skärmen", w: ["Sidan har exakt samma mått på alla skärmar", "Delarna flyter omkring när man scrollar", "Texten flyter runt bilderna"], ex: "Mellan brytpunkterna anpassar sig sidan steglöst, så den fungerar i alla bredder, inte bara tre." }
     ],
     ink: [
       { q: "En meny som öppnas när man hovrar fungerar lika bra med finger.", a: "Falskt", w: ["Sant"], ex: "Med finger finns ingen pekare som svävar över skärmen. Allt viktigt måste gå att nå med ett tryck." },
       { q: "Skärmens storlek avslöjar om besökaren använder mus eller finger.", a: "Falskt", w: ["Sant"], ex: "En surfplatta kan ha mus, och många bärbara datorer har pekskärm." },
-      { q: "44 punkter är en vanlig minsta storlek för klickytor på pekskärm.", a: "Sant", w: ["Falskt"], ex: "Apple rekommenderar 44 punkter och Google 48. WCAG kräver minst 24." },
+      { q: "44 punkter är en vanlig minsta storlek för klickytor på pekskärm.", a: "Sant", w: ["Falskt"], ex: "Apple rekommenderar 44 punkter och Google 48. Tillgänglighetsriktlinjerna WCAG kräver minst 24 på nivå AA." },
       { q: "Ett finger täcker ungefär en centimeter av skärmen.", a: "Sant", w: ["Falskt"], ex: "Därför blir små knappar tätt ihop lätt fel tryckta." },
       { q: "Användaren ser själv vilka gester, som svep, som går att använda.", a: "Falskt", w: ["Sant"], ex: "Gester är osynliga. Ge alltid ett synligt alternativ, till exempel pilar i en karusell." },
+      { q: "En knapp som är 24 × 24 punkter är lika lätt att träffa med finger som med mus.", a: "Falskt", w: ["Sant"], ex: "Med mus träffar man en enskild punkt. Fingret täcker mycket mer, så små knappar blir lätt fel tryckta." },
+      { q: "När man håller mobilen i en hand når tummen lättast den nedre delen av skärmen.", a: "Sant", w: ["Falskt"], ex: "Därför lägger många appar sina viktigaste knappar längst ner, till exempel i ett flikfält." },
+      { q: "På en pekskärm kan man visa extra information när fingret hålls över en knapp utan att trycka.", a: "Falskt", w: ["Sant"], ex: "En pekskärm vet inte var fingret är förrän det rör skärmen. Hovra finns bara med mus eller penna." },
       { q: "När man skriver på mobilen täcker tangentbordet ungefär halva skärmen.", a: "Sant", w: ["Falskt"], ex: "Formuläret måste fungera på den yta som blir kvar." }
     ]
   };
@@ -1608,6 +1626,9 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
     // Svarsalternativ: undvik delar som ligger i eller runt den markerade delen (t.ex. Kort och Miniatyrbild)
     const mine = allParts().filter(el => el.dataset.part === id);
     const nested = new Set(allParts().filter(el => mine.some(m => m !== el && (m.contains(el) || el.contains(m)))).map(el => el.dataset.part));
+    // och delar som är nästan samma sak, så att inget felaktigt alternativ egentligen är rätt
+    const CONFUSE = [["nav", "mobilemenu", "burger"], ["search", "form"], ["card", "cardgrid", "thumb"], ["hero", "heroimg"]];
+    CONFUSE.filter(g => g.includes(id)).forEach(g => g.forEach(x => nested.add(x)));
     const opts = shuffle([id, ...shuffle(ORDER.filter(x => x !== id && !nested.has(x))).slice(0, 3)]);
     target.classList.add("is-quiz");
     revealPart(target);
