@@ -1064,6 +1064,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
       if (lastDevice) { const o = $("width-out"); o.classList.remove("bp-flash"); void o.offsetWidth; o.classList.add("bp-flash"); }
       lastDevice = dev;
       renderRespInfo();
+      quizRecheck();
       if (selected && !isVisible(selected)) select(null);
       else if (selected && !quiz) renderPart(selected.dataset.part);
     }
@@ -1105,7 +1106,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     if (variant !== "klassisk") site.classList.add("v-" + variant);
     $("variant-seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     renderVarInfo();
-    requestAnimationFrame(() => { fit(); if (quiz) return; if (selected && !isVisible(selected)) select(null); else if (selected) renderPart(selected.dataset.part); });
+    requestAnimationFrame(() => { fit(); if (quiz) { quizRecheck(); return; } if (selected && !isVisible(selected)) select(null); else if (selected) renderPart(selected.dataset.part); });
   });
 
   // ---------- Panelen ----------
@@ -1152,6 +1153,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     if (b.dataset.go) step(b.dataset.go);
     if (b.dataset.opt != null) answer(b);
     if (b.dataset.quiz === "next") nextQuestion();
+    if (b.dataset.quiz === "done") stopQuiz();
   });
 
   // ---------- Peka och klicka ----------
@@ -1178,6 +1180,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 
   // ---------- Quiz ----------
   const quizBtn = $("quiz-toggle");
+  const QUIZ_LEN = 10;
   quizBtn.onclick = () => quiz ? stopQuiz() : startQuiz();
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function startQuiz() {
@@ -1190,7 +1193,13 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     allParts().forEach(x => x.classList.remove("is-quiz"));
     browser.classList.remove("quiz-on");
     const s = quiz; quiz = null; quizBtn.textContent = "Starta quiz";
-    panel.innerHTML = `<div class="eyebrow">Quiz avslutat</div><h3 style="margin-top:.4rem">${s.score} av ${s.n} rätt</h3><p>${s.n && s.score / s.n >= .8 ? "Starkt! Du kan webbsidans anatomi." : "Prova igen, gärna i ett annat utseende eller en annan skärmbredd."}</p><div class="panel-nav"><span>Guidad tur</span><button type="button" data-go="start">Börja från toppen →</button></div>`;
+    panel.innerHTML = `<div class="eyebrow">Quiz avslutat</div><h3 style="margin-top:.4rem">${s.score} av ${s.n} rätt</h3><p>${s.n < QUIZ_LEN ? `Du svarade på ${s.n} av ${QUIZ_LEN} frågor. Tryck på Starta quiz för en ny omgång.` : s.score / s.n >= .8 ? "Starkt! Du kan webbsidans anatomi." : "Prova igen, gärna i ett annat utseende eller en annan skärmbredd."}</p><div class="panel-nav"><span>Guidad tur</span><button type="button" data-go="start">Börja från toppen →</button></div>`;
+  }
+  // Om den markerade delen försvinner (ny skärmbredd eller nytt utseende) byts frågan utan att räknas
+  function quizRecheck() {
+    if (!quiz || quiz.answered) return;
+    const t = browser.querySelector(".is-quiz");
+    if (!t || !isVisible(t)) nextQuestion();
   }
   function nextQuestion() {
     allParts().forEach(x => x.classList.remove("is-quiz"));
@@ -1201,9 +1210,12 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     target.classList.add("is-quiz");
     target.scrollIntoView({ block: "nearest", behavior: "smooth" });
     const lang = Math.random() < .5 ? "sv" : "en";
-    const opts = shuffle([id, ...shuffle(ORDER.filter(x => x !== id)).slice(0, 3)]);
+    // Svarsalternativ: undvik delar som ligger i eller runt den markerade delen (t.ex. Kort och Miniatyrbild)
+    const mine = allParts().filter(el => el.dataset.part === id);
+    const nested = new Set(allParts().filter(el => mine.some(m => m !== el && (m.contains(el) || el.contains(m)))).map(el => el.dataset.part));
+    const opts = shuffle([id, ...shuffle(ORDER.filter(x => x !== id && !nested.has(x))).slice(0, 3)]);
     panel.innerHTML = `
-      <div class="eyebrow">Quiz · <span class="score">${quiz.score} av ${quiz.n} rätt</span></div>
+      <div class="eyebrow">Quiz · Fråga ${quiz.n + 1} av ${QUIZ_LEN} · <span class="score">${quiz.score} rätt</span></div>
       <h3 style="margin-top:.4rem;font-size:1.3rem">Vad heter den markerade delen ${lang === "sv" ? "på svenska" : "på engelska"}?</h3>
       <div class="quiz-opts">${opts.map(o => `<button type="button" data-opt="${o}">${esc(PARTS[o][lang])}</button>`).join("")}</div>
       <div id="quiz-fb"></div>`;
@@ -1216,11 +1228,12 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     panel.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (x.dataset.opt === quiz.correct) x.classList.add("right"); });
     if (!ok) b.classList.add("wrong");
     const p = PARTS[quiz.correct];
-    panel.querySelector(".score").textContent = `${quiz.score} av ${quiz.n} rätt`;
+    panel.querySelector(".score").textContent = `${quiz.score} rätt`;
+    const last = quiz.n >= QUIZ_LEN;
     $("quiz-fb").innerHTML = `
       <div class="feedback ${ok ? "ok" : "no"}">${ok ? "Rätt!" : "Inte riktigt."}</div>
       <p><strong>${esc(p.sv)}</strong> <span class="en">(${esc(p.en)})</span>. ${esc(p.desc)}</p>
-      <div class="panel-nav"><span></span><button type="button" data-quiz="next">Nästa fråga →</button></div>`;
+      <div class="panel-nav"><span></span><button type="button" data-quiz="${last ? "done" : "next"}">${last ? "Se resultat →" : "Nästa fråga →"}</button></div>`;
   }
 
   // ---------- Kort med skisser ----------
