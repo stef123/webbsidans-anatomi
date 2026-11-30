@@ -588,6 +588,10 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
   .err-panel { position: static; overflow: auto; overscroll-behavior: contain; }
 }
 
+.auto-badge { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); background: var(--blue-soft); border-radius: 999px; padding: .15rem .5rem; }
+.auto-badge[hidden] { display: none; }
+.note.auto-guess { background: var(--blue-soft); margin: .6rem 0 .7rem; font-size: .9rem; }
+
 @media (max-width: 1020px) {
   .explorer { grid-template-columns: 1fr; }
   .panel { position: static; }
@@ -720,6 +724,7 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
             <button type="button" id="in-mouse" aria-pressed="true">Mus</button>
             <button type="button" id="in-touch" aria-pressed="false">Finger</button>
           </div>
+          <span class="auto-badge" id="auto-badge" hidden title="Sidan gissade utifrån din enhet">gissat</span>
           <button type="button" class="chip" id="coarse-toggle" aria-pressed="false" hidden>Anpassa för finger</button>
         </div>
         <span class="spacer"></span>
@@ -1788,17 +1793,24 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
     const summary = inputMode + "|" + site.classList.contains("coarse") + "|" + results.map(r => r.label + r.w + "x" + r.h).join(",");
     if (force || summary !== lastSummary) { lastSummary = summary; renderInputInfo(results); }
   }
+  // Automatisk gissning: webbläsaren kan tala om ifall huvudpekaren är exakt (mus, styrplatta) eller grov (finger)
+  let autoInput = null;
+  function guessNote() {
+    if (!autoInput || autoInput !== inputMode) return "";
+    const what = autoInput === "touch" ? "ett finger på en pekskärm" : "en mus eller styrplatta";
+    return `<div class="note auto-guess"><strong>Vi gissade</strong>Din enhet säger att den främst styrs med ${what}, så sidan startade i det här läget. Webbläsaren kan nämligen fråga om pekaren är exakt <span class="en">(fine pointer)</span> eller grov <span class="en">(coarse pointer)</span>. Riktiga webbplatser använder samma fråga för att göra knappar större på pekskärmar. Byt själv om gissningen är fel.</div>`;
+  }
   function renderInputInfo(results) {
     const box = $("input-info");
     if (inputMode === "mouse") {
-      box.innerHTML = `<div class="eyebrow">Inmatning</div><h3>Mus <span class="en">Mouse · fine pointer</span></h3>
+      box.innerHTML = `<div class="eyebrow">Inmatning</div><h3>Mus <span class="en">Mouse · fine pointer</span></h3>${guessNote()}
         <p>En muspekare träffar exakt och kan hovra, alltså visa saker när man håller pekaren över något. Byt till <strong>Finger</strong> ovanför exempelsidan för att se vilka klickytor som blir svåra att träffa.</p>
         <p>Skärmbredd och inmatning hänger inte ihop. En surfplatta kan ha mus och tangentbord, och många bärbara datorer har pekskärm.</p>`;
       return;
     }
     const coarse = site.classList.contains("coarse");
     const small = results.filter(r => r.small);
-    box.innerHTML = `<div class="eyebrow">Inmatning</div><h3>Finger <span class="en">Touch · coarse pointer</span></h3>
+    box.innerHTML = `<div class="eyebrow">Inmatning</div><h3>Finger <span class="en">Touch · coarse pointer</span></h3>${guessNote()}
       <p>${coarse ? "Sidan är anpassad för finger: klickytorna har vuxit och fått mer luft emellan, medan layouten i övrigt är densamma. Det kallas att anpassa för en grov pekare (coarse pointer)." : "Ett finger täcker ungefär en centimeter av skärmen. Rödrandiga ytor är mindre än 44 × 44 punkter, en vanlig minsta storlek för pekskärm. Hover finns inte, så inget markeras när du för markören över sidan."}</p>
       <p><strong>${small.length} av ${results.length}</strong> typer av klickytor är för små${small.length ? ":" : ". Bra!"}</p>
       ${small.length ? `<ul>${small.map(r => `<li><button type="button" data-pick="${r.id}">${esc(r.label)}</button><span>${r.w} × ${r.h} px</span></li>`).join("")}</ul>` : ""}
@@ -1816,8 +1828,9 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
     if (hoverEl) { hoverEl.classList.remove("is-hover"); hoverEl = null; }
     requestAnimationFrame(() => { fit(); updateTargets(true); if (selected && !quiz) renderPart(selected.dataset.part); });
   }
-  $("in-mouse").onclick = () => setInput("mouse");
-  $("in-touch").onclick = () => setInput("touch");
+  const manualInput = m => { autoInput = null; $("auto-badge").hidden = true; setInput(m); };
+  $("in-mouse").onclick = () => manualInput("mouse");
+  $("in-touch").onclick = () => manualInput("touch");
   $("coarse-toggle").onclick = () => {
     const on = site.classList.toggle("coarse");
     $("coarse-toggle").setAttribute("aria-pressed", String(on));
@@ -2206,6 +2219,12 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
   renderIntro();
   renderVarInfo();
   setWidth(window.innerWidth < 700 ? 375 : 1060);
+  if (window.matchMedia) {
+    autoInput = matchMedia("(pointer: coarse)").matches ? "touch" : "mouse";
+    $("auto-badge").hidden = false;
+    if (autoInput === "touch") setInput("touch");
+    setTimeout(() => showToast(`Vi gissade att du använder ${autoInput === "touch" ? "finger" : "mus"}. Byt under Inmatning om det är fel.`), 600);
+  }
   updateTargets(true);
   showTab("del");
   wsReady = true;
