@@ -592,6 +592,22 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
 .auto-badge[hidden] { display: none; }
 .note.auto-guess { background: var(--blue-soft); margin: .6rem 0 .7rem; font-size: .9rem; }
 
+.task-banner { display: flex; gap: .8rem 1.2rem; align-items: flex-start; background: var(--hl-soft); border: 1px solid var(--hl); border-radius: 12px; padding: .6rem .9rem; margin-bottom: .6rem; }
+.task-banner[hidden] { display: none; }
+.task-banner .tb-main { flex: 1; min-width: 0; }
+.task-banner .tb-head { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.task-banner .cat { font-family: var(--f-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--hl); font-weight: 700; }
+.task-banner b { font-family: var(--f-display); font-size: 1.02rem; }
+.task-banner p { margin: .2rem 0 0; font-size: .92rem; }
+.task-banner details { font-size: .88rem; margin-top: .2rem; }
+.task-banner summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.task-banner .tb-actions { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: flex-end; }
+.task-banner .tb-close { border: 0; background: none; font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--muted); padding: .1rem .3rem; }
+.task.flash { animation: taskflash 1.4s ease; }
+@keyframes taskflash { 0%, 40% { box-shadow: 0 0 0 3px var(--hl); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (min-width: 1100px) { body.has-task .intro { display: none; } body.has-task #utforska.block { padding-top: 1.1rem; } }
+@media (max-width: 760px) { .task-banner { flex-direction: column; } .task-banner .tb-actions { justify-content: flex-start; } }
+
 @media (max-width: 1020px) {
   .explorer { grid-template-columns: 1fr; }
   .panel { position: static; }
@@ -694,6 +710,7 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
       <p>Klicka på en del för att se vad den heter och vad den gör. Dra i reglaget för att se hur sidan anpassar sig till olika skärmar, och byt utseende för att se hur samma delar kan formges på helt olika sätt.</p>
     </div>
 
+    <div class="task-banner" id="task-banner" role="region" aria-label="Pågående uppdrag" hidden></div>
     <div class="controls toolbar" id="toolbar">
       <div class="tb-width">
         <span class="ctrl-label">Skärmbredd</span>
@@ -1817,6 +1834,8 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
       ${!coarse && small.length ? `<p style="margin-top:.6rem">Tryck på <strong>Anpassa för finger</strong> för att se hur sidan kan ändras.</p>` : ""}`;
   }
   function setInput(m) {
+    // Byter något annat än gissningen läget gäller inte gissningen längre
+    if (autoInput && m !== autoInput) { autoInput = null; $("auto-badge").hidden = true; toast.hidden = true; }
     inputMode = m;
     pressed(["in-mouse", "in-touch"], "in-" + m);
     const t = m === "touch";
@@ -2180,7 +2199,53 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
   });
   $("ova").addEventListener("click", e => {
     const b = e.target.closest("[data-act]"); if (!b) return;
-    const t = TASKS.find(x => x.id === b.dataset.act); if (t && t.act) t.act();
+    const t = TASKS.find(x => x.id === b.dataset.act); if (!t || !t.act) return;
+    t.act();
+    // Uppdrag som leder till exempelsidan följer med dit, så att man inte tappar uppgiften
+    if (document.body.dataset.view === "utforska") showTaskBanner(t); else hideTaskBanner();
+  });
+
+  // ---------- Uppdragsremsa i Utforska ----------
+  const banner = $("task-banner");
+  let bannerTask = null;
+  function taskNo(t) { return TASKS.filter(x => !!x.home === !!t.home).indexOf(t) + 1; }
+  function showTaskBanner(t) {
+    bannerTask = t;
+    banner.innerHTML = `
+      <div class="tb-main">
+        <div class="tb-head"><span class="cat">Uppdrag ${taskNo(t)}</span><b>${esc(t.title)}</b></div>
+        <p>${esc(t.text)}</p>
+        <details><summary>Visa svar</summary><p>${esc(t.answer)}</p></details>
+      </div>
+      <div class="tb-actions">
+        <label class="task-check"><input type="checkbox" data-bcheck${tDone[t.id] ? " checked" : ""}> Klar</label>
+        <button type="button" class="chip" data-bback>← Tillbaka till uppdragen</button>
+        <button type="button" class="tb-close" data-bclose aria-label="Stäng uppdraget">×</button>
+      </div>`;
+    banner.hidden = false; document.body.classList.add("has-task");
+    requestAnimationFrame(fit);
+  }
+  function hideTaskBanner() {
+    if (banner.hidden) return;
+    banner.hidden = true; bannerTask = null; banner.innerHTML = ""; document.body.classList.remove("has-task");
+    requestAnimationFrame(fit);
+  }
+  banner.addEventListener("change", e => {
+    if (!e.target.matches("[data-bcheck]") || !bannerTask) return;
+    if (e.target.checked) tDone[bannerTask.id] = true; else delete tDone[bannerTask.id];
+    saveTasks(); renderTasks();
+  });
+  banner.addEventListener("click", e => {
+    if (e.target.closest("[data-bclose]")) { hideTaskBanner(); return; }
+    if (e.target.closest("[data-bback]") && bannerTask) {
+      const id = bannerTask.id;
+      hideTaskBanner();
+      go("uppdrag");
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const card = document.querySelector(`.task[data-task="${id}"]`);
+        if (card) { card.scrollIntoView({ block: "center", behavior: "instant" }); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+      }));
+    }
   });
   $("task-reset").onclick = () => { tDone = {}; saveTasks(); renderTasks(); };
   renderTasks();
@@ -2223,7 +2288,7 @@ body[data-view="ordlista"] [data-sec]:not([data-sec="ordlista"]) { display: none
     autoInput = matchMedia("(pointer: coarse)").matches ? "touch" : "mouse";
     $("auto-badge").hidden = false;
     if (autoInput === "touch") setInput("touch");
-    setTimeout(() => showToast(`Vi gissade att du använder ${autoInput === "touch" ? "finger" : "mus"}. Byt under Inmatning om det är fel.`), 600);
+    setTimeout(() => autoInput && showToast(`Vi gissade att du använder ${autoInput === "touch" ? "finger" : "mus"}. Byt under Inmatning om det är fel.`), 600);
   }
   updateTargets(true);
   showTab("del");
