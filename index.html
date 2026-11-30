@@ -118,7 +118,7 @@ section.block { padding-block: 2.2rem; }
 /* ---------- Utforskaren ---------- */
 .explorer { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 1.25rem; align-items: start; }
 .left { min-width: 0; display: grid; gap: 1rem; }
-.stage { min-width: 0; position: relative; overflow: hidden; }
+.stage { min-width: 0; position: relative; overflow: hidden; overflow: clip; }
 .scaler { transform-origin: top left; position: absolute; top: 0; left: 0; }
 .panel {
   position: sticky; top: calc(env(safe-area-inset-top, 0px) + 4.2rem);
@@ -544,6 +544,21 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
 .task details p { margin-top: .4rem; }
 .task-bar { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin-bottom: .9rem; }
 .task-bar .count { font-size: .9rem; }
+
+/* Quiz: fler frågetyper */
+.browser.quiz-on [data-part].is-wrong { outline: 4px solid var(--bad); outline-offset: 2px; }
+.browser.quiz-on [data-part].is-wrong::after { display: block !important; content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; max-width: none; padding: 0; border-radius: 0; border: 4px solid var(--bad); background: rgba(194, 55, 47, .2); }
+.qcat { display: inline-block; margin-top: .45rem; font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 999px; background: var(--blue-soft); color: var(--ink); }
+.qperson { display: flex; align-items: center; gap: .55rem; margin-top: .7rem; font-weight: 700; }
+.qavatar { width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--hl-soft); border: 2px solid var(--hl); font-family: var(--f-display); font-weight: 800; flex: none; }
+.qhint { color: var(--muted); font-size: .92rem; }
+.qsketch { border: 0; padding: 0; margin-top: .7rem; background: none; }
+.quiz-opts.tf { grid-template-columns: 1fr 1fr; }
+.qres { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .45rem; font-size: .92rem; }
+.qres li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 2.6rem; gap: .6rem; align-items: center; }
+.qres b { text-align: right; font-family: var(--f-mono); font-size: .85rem; }
+.qbar { height: .55rem; background: var(--code-bg); border-radius: 999px; overflow: hidden; }
+.qbar i { display: block; height: 100%; background: var(--ok); border-radius: 999px; }
 </style>
 
 <header class="topnav">
@@ -1141,6 +1156,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     scaler.style.transform = `translateX(${Math.max(0, (avail - vpWidth * scale) / 2)}px) scale(${scale})`;
     stage.style.height = Math.ceil(browser.offsetHeight * scale) + "px";
     curScale = scale;
+    stage.scrollLeft = 0; stage.scrollTop = 0;
     if (inputReady) updateTargets();
   }
   if (window.ResizeObserver) { new ResizeObserver(fit).observe(stage); new ResizeObserver(fit).observe(browser); }
@@ -1249,20 +1265,23 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     if (b.dataset.opt != null) answer(b);
     if (b.dataset.quiz === "next") nextQuestion();
     if (b.dataset.quiz === "done") stopQuiz();
+    if (b.dataset.quiz === "skip") skipQuestion();
   });
 
   // ---------- Peka och klicka ----------
   let hoverEl = null;
   browser.addEventListener("mouseover", e => {
-    if (quiz || inputMode === "touch") return;
+    // I quizet visas markeringen bara när man ska klicka på en del
+    if ((quiz && !(quiz.q && quiz.q.kind === "click" && !quiz.answered)) || inputMode === "touch") return;
     const el = e.target.closest("[data-part]");
     if (hoverEl) hoverEl.classList.remove("is-hover");
     hoverEl = el; if (el) el.classList.add("is-hover");
   });
   browser.addEventListener("mouseleave", () => { if (hoverEl) hoverEl.classList.remove("is-hover"); hoverEl = null; });
   browser.addEventListener("click", e => {
+    if (quiz) { e.preventDefault(); answerClick(e.target); return; }
     const el = e.target.closest("[data-part]");
-    if (!el || quiz) return;
+    if (!el) return;
     e.preventDefault();
     if (el.dataset.part === "burger") $("mobilemenu").classList.toggle("open");
     select(el);
@@ -1274,61 +1293,197 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
   $("labels-toggle").onclick = () => { const on = browser.classList.toggle("labels-on"); $("labels-toggle").setAttribute("aria-pressed", String(on)); };
 
   // ---------- Quiz ----------
+  // En omgång = 10 frågor från fem områden. Frågorna om användaren utgår från personer som besöker Norrviks bibliotek.
   const quizBtn = $("quiz-toggle");
   const QUIZ_LEN = 10;
+  const QCATS = {
+    delar: { name: "Delar", more: "Klicka runt på exempelsidan och läs om varje del.", href: "#utforska" },
+    anv: { name: "Användaren", more: "Tänk på vem som besöker sidan och vad hen vill få gjort. Prova uppdragen under Öva.", href: "#uppdrag" },
+    resp: { name: "Responsivt", more: "Läs korten under Responsiv design och dra i reglaget.", href: "#responsiv" },
+    mon: { name: "Mönster", more: "Läs korten under Vanliga designmönster.", href: "#monster" },
+    ink: { name: "Mus och finger", more: "Läs avsnittet Mus eller finger och spela Träffa målen.", href: "#inmatning" }
+  };
+  // Ordning i en omgång: 3 delar, 3 användaren, 2 responsivt, 1 mönster, 1 mus och finger
+  const QPLAN = ["delar", "delar", "delar", "anv", "anv", "anv", "resp", "resp", "mon", "ink"];
+
+  // Personer med en uppgift. Svaret är att klicka där på exempelsidan. "accept" är de delar som räknas som rätt.
+  const PERSONAS = [
+    { who: "Ahmed, 67, pensionär", task: "vill veta om biblioteket har öppet på lördag.", accept: ".s-aside", explain: "Öppettiderna står i sidofältet. Det är en av de vanligaste anledningarna att besöka ett biblioteks webbplats. Fundera på om de borde synas ännu tydligare, till exempel i sidhuvudet." },
+    { who: "Sara, 31, har två små barn", task: "vill se vad biblioteket har för de minsta.", accept: ".s-nav, .s-burger, .s-mobilemenu, .s-card:nth-child(3)", explain: "Barn & unga finns i huvudmenyn, och sagostunden för 3–6 år visas som ett kort. Bra webbplatser har en tydlig väg för varje viktig målgrupp." },
+    { who: "Jonas, 45", task: "vill få ett mejl varje gång det finns nya evenemang.", accept: ".s-aside .s-box:nth-child(2), .s-ghost", explain: "Nyhetsbrevet i sidofältet, eller länken Prenumerera i hero-sektionen. Samma uppgift kan ha två vägar: en tydlig i toppen och en för den som läser vidare." },
+    { who: "Mira, 24, nyinflyttad", task: "vill öva på att prata svenska med andra.", accept: ".s-card:nth-child(2)", explain: "Kortet om Språkcafé. Rubriken på kortet säger direkt vad det handlar om, så Mira behöver inte läsa allt för att hitta rätt." },
+    { who: "Erik, 52", task: "letar efter en viss deckare och vill se om den finns inne.", accept: ".s-search, .s-burger, .s-mobilemenu", explain: "Sökfältet. Den som vet vad den letar efter söker hellre än klickar runt i menyn. På mobil ligger sök i hamburgermenyn." },
+    { who: "Leila, 38", task: "vill ringa biblioteket och fråga om en försenad bok.", accept: ".s-footer, .s-topbar", explain: "Telefonnumret står i sidfoten, och länken Kontakt finns i toppfältet. Användare som inte hittar något scrollar ofta ner till sidfoten." },
+    { who: "Anna, 70", task: "vill se alla höstens evenemang, inte bara nästa veckas.", accept: ".s-cta, .s-pages", explain: "Uppmaningsknappen Se alla evenemang, eller sidnumreringen under korten. Huvudknappen ska leda till det de flesta besökare på sidan vill göra." },
+    { who: "Tom, turist från Skottland", task: "vill läsa sidan på engelska.", accept: ".s-topbar, .s-burger, .s-mobilemenu", explain: "In English finns i toppfältet, och på mobil i hamburgermenyn. Språkval placeras ofta högst upp, eftersom den som inte förstår språket inte läser vidare." },
+    { who: "Noor, 16", task: "har klickat sig långt in på webbplatsen och vill tillbaka till startsidan.", accept: ".s-logo, .s-crumbs, .s-nav, .s-burger, .s-mobilemenu", explain: "Logotypen leder nästan alltid till startsidan, och Hem finns både i brödsmulorna och i menyn. Användare förväntar sig det, så bryt inte mot vanan." }
+  ];
+  const MC = {
+    anv: [
+      { q: "Vem är den viktigaste målgruppen för sidan Höstens evenemang?", a: "Invånare i Norrvik som vill gå på något på biblioteket", w: ["Bibliotekets egen personal", "Bokförlag som vill sälja böcker", "Andra bibliotek i landet"], ex: "Sidan finns för dem som vill gå på ett evenemang. Varje beslut om innehåll och layout bör utgå från dem." },
+      { q: "Vad är det viktigaste besökaren ska kunna göra på den här sidan?", a: "Hitta ett evenemang och se när det är", w: ["Läsa om bibliotekets historia", "Följa biblioteket i sociala medier", "Godkänna kakor"], ex: "Sidans huvuduppgift syns i rubriken och i uppmaningsknappen. Allt annat på sidan ska hjälpa till, inte konkurrera." },
+      { q: "Vilken fråga bör du ställa först när du ska designa en ny sida?", a: "Vem ska använda sidan och vad vill de få gjort?", w: ["Vilka färger tycker jag om?", "Hur många bilder får plats?", "Vilket typsnitt är modernast?"], ex: "Design börjar med användaren och uppgiften. Färger, bilder och typsnitt väljer man sedan för att stödja det." },
+      { q: "Ahmed, 67, ser dåligt. Vad hjälper honom mest?", a: "Hög kontrast och tillräckligt stor text", w: ["Ljusgrå text som ser luftig ut", "Ikoner i stället för text", "Fler animationer"], ex: "Kontrast och textstorlek avgör om texten alls går att läsa. Det hjälper alla, inte bara den som ser dåligt." },
+      { q: "En förskola ska göra en sida för föräldrar och barn. Vilket av exempelsidans utseenden passar bäst som inspiration?", a: "Lekfull", w: ["Magasin", "Minimal", "Klassisk"], ex: "Lekfull har starka färger, runda former och en glad ton. Utseendet ska passa målgruppen och känslan verksamheten vill ge." },
+      { q: "Någon klickar på en annons om Språkcafé. Vad vill hen se först när sidan öppnas?", a: "När och var språkcaféet är och hur man kommer dit", w: ["Bibliotekets alla öppettider", "En lista med alla evenemang", "Bibliotekets logotyp i stort format"], ex: "Den som kommer från en annons har redan en fråga. En landningssida ska svara på just den direkt." },
+      { q: "Vad behöver en besökare som öppnar sidan i mobilen på väg till biblioteket oftast?", a: "Öppettider, adress och telefonnummer snabbt", w: ["Långa texter om evenemangen", "Bilder i högsta upplösning", "Nyhetsbrevet"], ex: "Användarens situation påverkar vad som är viktigast. På väg någonstans vill man ha snabba fakta." },
+      { q: "Varför står uppmaningsknappen högt upp i hero-sektionen?", a: "För att de flesta besökare vill göra just det", w: ["För att den ska synas minst", "För att logotypen ska få plats", "För att den inte ska störa texten"], ex: "Det viktigaste valet placeras där användaren tittar först, och får mest visuell vikt." }
+    ],
+    resp: [
+      { q: "Vad händer med sidofältet på exempelsidan när skärmen blir smal?", a: "Det hamnar under huvudinnehållet", w: ["Det försvinner helt", "Det flyttas in i hamburgermenyn", "Det blir smalare och ligger kvar bredvid"], ex: "Stapling: kolumner som ligger bredvid varandra läggs under varandra på smala skärmar." },
+      { q: "Vid vilken bredd byter exempelsidan till mobilläge?", a: "620 pixlar", w: ["375 pixlar", "1000 pixlar", "1440 pixlar"], ex: "Exempelsidan har två brytpunkter: 620 och 1000 pixlar. Varje webbplats väljer sina egna." },
+      { q: "Vad är en brytpunkt?", a: "Skärmbredden där layouten ändras", w: ["Den minsta skärm som sidan fungerar på", "Platsen där texten bryts till en ny rad", "Den del av sidan som syns utan att scrolla"], ex: "Brytpunkter läggs där innehållet börjar se trångt ut, inte efter specifika telefonmodeller." },
+      { q: "Varför tas toppbilden bort på mobil?", a: "Så att rubriken och knappen syns direkt", w: ["För att bilder inte fungerar på mobil", "För att bilden blir för skarp", "För att mobiler inte kan visa foton"], ex: "Innehållsprioritering: på en liten skärm måste man välja vad användaren ska se först." },
+      { q: "Vad betyder mobil först?", a: "Man designar för den minsta skärmen först", w: ["Sidan visas bara på mobil", "Mobilversionen byggs sist", "Mobilen får mer innehåll än datorn"], ex: "Att börja med mobilen tvingar fram prioritering: vad behöver användaren verkligen?" },
+      { q: "Hur många kolumner har kortrutnätet på surfplatta?", a: "Två", w: ["En", "Tre", "Fyra"], ex: "Tre kolumner på dator, två på surfplatta och en på mobil." },
+      { q: "Vad betyder flytande layout?", a: "Ytorna växer och krymper mjukt med skärmen", w: ["Sidan har exakt samma mått på alla skärmar", "Delarna flyter omkring när man scrollar", "Texten flyter runt bilderna"], ex: "Mellan brytpunkterna anpassar sig sidan steglöst, så den fungerar i alla bredder, inte bara tre." }
+    ],
+    ink: [
+      { q: "En meny som öppnas när man hovrar fungerar lika bra med finger.", a: "Falskt", w: ["Sant"], ex: "Med finger finns ingen pekare som svävar över skärmen. Allt viktigt måste gå att nå med ett tryck." },
+      { q: "Skärmens storlek avslöjar om besökaren använder mus eller finger.", a: "Falskt", w: ["Sant"], ex: "En surfplatta kan ha mus, och många bärbara datorer har pekskärm." },
+      { q: "44 punkter är en vanlig minsta storlek för klickytor på pekskärm.", a: "Sant", w: ["Falskt"], ex: "Apple rekommenderar 44 punkter och Google 48. WCAG kräver minst 24." },
+      { q: "Ett finger täcker ungefär en centimeter av skärmen.", a: "Sant", w: ["Falskt"], ex: "Därför blir små knappar tätt ihop lätt fel tryckta." },
+      { q: "Användaren ser själv vilka gester, som svep, som går att använda.", a: "Falskt", w: ["Sant"], ex: "Gester är osynliga. Ge alltid ett synligt alternativ, till exempel pilar i en karusell." },
+      { q: "När man skriver på mobilen täcker tangentbordet ungefär halva skärmen.", a: "Sant", w: ["Falskt"], ex: "Formuläret måste fungera på den yta som blir kvar." }
+    ]
+  };
   quizBtn.onclick = () => quiz ? stopQuiz() : startQuiz();
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const visIn = sel => Array.from(browser.querySelectorAll(sel)).filter(isVisible);
+  function clearQuizMarks() { browser.querySelectorAll(".is-quiz, .is-wrong").forEach(x => x.classList.remove("is-quiz", "is-wrong")); }
   function startQuiz() {
     select(null);
-    quiz = { score: 0, n: 0, last: null };
+    quiz = { score: 0, n: 0, plan: shuffle(QPLAN.slice()), used: new Set(), lastPart: null, cats: {} };
+    Object.keys(QCATS).forEach(k => { quiz.cats[k] = { r: 0, n: 0 }; });
     browser.classList.add("quiz-on"); quizBtn.textContent = "Avsluta quiz";
     nextQuestion();
   }
   function stopQuiz() {
-    allParts().forEach(x => x.classList.remove("is-quiz"));
+    clearQuizMarks();
+    if (hoverEl) { hoverEl.classList.remove("is-hover"); hoverEl = null; }
     browser.classList.remove("quiz-on");
     const s = quiz; quiz = null; quizBtn.textContent = "Starta quiz";
-    panel.innerHTML = `<div class="eyebrow">Quiz avslutat</div><h3 style="margin-top:.4rem">${s.score} av ${s.n} rätt</h3><p>${s.n < QUIZ_LEN ? `Du svarade på ${s.n} av ${QUIZ_LEN} frågor. Tryck på Starta quiz för en ny omgång.` : s.score / s.n >= .8 ? "Starkt! Du kan webbsidans anatomi." : "Prova igen, gärna i ett annat utseende eller en annan skärmbredd."}</p><div class="panel-nav"><span>Guidad tur</span><button type="button" data-go="start">Börja från toppen →</button></div>`;
+    const rows = Object.entries(s.cats).filter(([, c]) => c.n).map(([k, c]) =>
+      `<li><span>${QCATS[k].name}</span><span class="qbar"><i style="width:${Math.round(100 * c.r / c.n)}%"></i></span><b>${c.r}/${c.n}</b></li>`).join("");
+    const weak = Object.entries(s.cats).filter(([, c]) => c.n && c.r / c.n < .67).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n)[0];
+    const verdict = s.n < QUIZ_LEN ? `Du svarade på ${s.n} av ${QUIZ_LEN} frågor. Tryck på Starta quiz för en ny omgång.`
+      : s.score / s.n >= .8 ? "Starkt! Du kan både delarna och tänka som en användare." : "Bra försök. Prova igen, gärna i ett annat utseende eller en annan skärmbredd.";
+    panel.innerHTML = `<div class="eyebrow">Quiz avslutat</div><h3 style="margin-top:.4rem">${s.score} av ${s.n} rätt</h3><p>${verdict}</p>
+      ${rows ? `<ul class="qres">${rows}</ul>` : ""}
+      ${weak ? `<div class="note"><strong>Repetera: ${QCATS[weak[0]].name}</strong>${esc(QCATS[weak[0]].more)} <a href="${QCATS[weak[0]].href}">Gå dit →</a></div>` : ""}
+      <div class="panel-nav"><span>Guidad tur</span><button type="button" data-go="start">Börja från toppen →</button></div>`;
   }
-  // Om den markerade delen försvinner (ny skärmbredd eller nytt utseende) byts frågan utan att räknas
+  // Om det som frågan gäller försvinner (ny skärmbredd eller nytt utseende) byts frågan utan att räknas
   function quizRecheck() {
-    if (!quiz || quiz.answered) return;
-    const t = browser.querySelector(".is-quiz");
-    if (!t || !isVisible(t)) nextQuestion();
+    if (!quiz || quiz.answered || !quiz.q || !quiz.q.needs) return;
+    if (!quiz.q.needs()) nextQuestion(true);
   }
-  function nextQuestion() {
-    allParts().forEach(x => x.classList.remove("is-quiz"));
-    const vis = visibleParts().filter(el => el.dataset.part !== quiz.last);
+  // ---- Frågetyper ----
+  function qName() {
+    const vis = visibleParts().filter(el => el.dataset.part !== quiz.lastPart);
     const target = vis[Math.floor(Math.random() * vis.length)];
-    const id = target.dataset.part;
-    quiz.last = id; quiz.answered = false; quiz.correct = id;
-    target.classList.add("is-quiz");
-    target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const id = target.dataset.part; quiz.lastPart = id;
     const lang = Math.random() < .5 ? "sv" : "en";
     // Svarsalternativ: undvik delar som ligger i eller runt den markerade delen (t.ex. Kort och Miniatyrbild)
     const mine = allParts().filter(el => el.dataset.part === id);
     const nested = new Set(allParts().filter(el => mine.some(m => m !== el && (m.contains(el) || el.contains(m)))).map(el => el.dataset.part));
     const opts = shuffle([id, ...shuffle(ORDER.filter(x => x !== id && !nested.has(x))).slice(0, 3)]);
+    target.classList.add("is-quiz");
+    target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    return { cat: "delar", kind: "mc", title: `Vad heter den markerade delen ${lang === "sv" ? "på svenska" : "på engelska"}?`,
+      opts: opts.map(o => ({ key: o, label: PARTS[o][lang] })), correct: id,
+      explain: `<strong>${esc(PARTS[id].sv)}</strong> <span class="en">(${esc(PARTS[id].en)})</span>. ${esc(PARTS[id].desc)}`,
+      needs: () => isVisible(target) };
+  }
+  function qClickPart() {
+    const seen = new Set();
+    const vis = visibleParts().filter(el => el.dataset.part !== quiz.lastPart && !["main", "cardgrid"].includes(el.dataset.part) && !seen.has(el.dataset.part) && seen.add(el.dataset.part));
+    const id = vis[Math.floor(Math.random() * vis.length)].dataset.part; quiz.lastPart = id;
+    const lang = Math.random() < .5 ? "sv" : "en";
+    const sel = `[data-part="${id}"]`;
+    return { cat: "delar", kind: "click", title: `Klicka på: ${esc(PARTS[id][lang])}`, sub: "Klicka på delen på exempelsidan.",
+      accept: sel, explain: `<strong>${esc(PARTS[id].sv)}</strong> <span class="en">(${esc(PARTS[id].en)})</span>. ${esc(PARTS[id].desc)}`,
+      needs: () => visIn(sel).length > 0 };
+  }
+  function qPersona() {
+    const pool = PERSONAS.filter(p => !quiz.used.has(p.who) && visIn(p.accept).length);
+    if (!pool.length) return qMC("anv");
+    const p = pool[Math.floor(Math.random() * pool.length)]; quiz.used.add(p.who);
+    return { cat: "anv", kind: "click", persona: p.who, title: `${esc(p.who.split(",")[0])} ${esc(p.task)} Var på sidan ska hen klicka?`,
+      sub: "Klicka på exempelsidan där du tror att hen hittar det.", accept: p.accept, explain: esc(p.explain), needs: () => visIn(p.accept).length > 0 };
+  }
+  function qMC(cat) {
+    let pool = MC[cat].filter(m => !quiz.used.has(m.q));
+    if (!pool.length) pool = MC[cat];
+    const m = pool[Math.floor(Math.random() * pool.length)]; quiz.used.add(m.q);
+    const opts = cat === "ink" ? [m.a, ...m.w].sort((a, b) => (a === "Sant" ? -1 : 1)) : shuffle([m.a, ...m.w]);
+    return { cat, kind: "mc", tf: cat === "ink", title: esc(m.q), opts: opts.map(o => ({ key: o, label: o })), correct: m.a, explain: esc(m.ex) };
+  }
+  function qPattern() {
+    let pool = PATTERNS.filter(p => !quiz.used.has(p.sv));
+    const p = pool[Math.floor(Math.random() * pool.length)]; quiz.used.add(p.sv);
+    const opts = shuffle([p, ...shuffle(PATTERNS.filter(x => x !== p)).slice(0, 3)]);
+    return { cat: "mon", kind: "mc", title: "Vilket designmönster visar skissen?", sketch: svgFor(p).replace(/aria-label="[^"]*"/, 'aria-label="Skiss av ett designmönster"'),
+      opts: opts.map(o => ({ key: o.sv, label: o.sv })), correct: p.sv, explain: `<strong>${esc(p.sv)}</strong> <span class="en">(${esc(p.en)})</span>. ${esc(p.desc)}` };
+  }
+  function nextQuestion(replace) {
+    clearQuizMarks();
+    if (hoverEl) { hoverEl.classList.remove("is-hover"); hoverEl = null; }
+    const cat = quiz.plan[quiz.n];
+    let q;
+    if (cat === "delar") q = Math.random() < .5 ? qName() : qClickPart();
+    else if (cat === "anv") q = (replace || Math.random() < .55) ? qPersona() : qMC("anv");
+    else if (cat === "mon") q = qPattern();
+    else q = qMC(cat);
+    quiz.q = q; quiz.answered = false;
     panel.innerHTML = `
       <div class="eyebrow">Quiz · Fråga ${quiz.n + 1} av ${QUIZ_LEN} · <span class="score">${quiz.score} rätt</span></div>
-      <h3 style="margin-top:.4rem;font-size:1.3rem">Vad heter den markerade delen ${lang === "sv" ? "på svenska" : "på engelska"}?</h3>
-      <div class="quiz-opts">${opts.map(o => `<button type="button" data-opt="${o}">${esc(PARTS[o][lang])}</button>`).join("")}</div>
+      <div class="qcat">${QCATS[q.cat].name}${q.tf ? " · Sant eller falskt?" : ""}</div>
+      ${q.persona ? `<div class="qperson"><span class="qavatar" aria-hidden="true">${esc(q.persona[0])}</span><span>${esc(q.persona)}</span></div>` : ""}
+      <h3 style="margin-top:.4rem;font-size:1.25rem">${q.title}</h3>
+      ${q.sketch ? `<div class="pat qsketch">${q.sketch}</div>` : ""}
+      ${q.kind === "mc" ? `<div class="quiz-opts${q.tf ? " tf" : ""}">${q.opts.map(o => `<button type="button" data-opt="${esc(o.key)}">${esc(o.label)}</button>`).join("")}</div>`
+        : `<p class="qhint">${q.sub}</p><div class="panel-nav"><span></span><button type="button" data-quiz="skip">Jag vet inte</button></div>`}
       <div id="quiz-fb"></div>`;
   }
-  function answer(b) {
-    if (quiz.answered) return;
+  function finishAnswer(ok, extra) {
     quiz.answered = true; quiz.n++;
-    const ok = b.dataset.opt === quiz.correct;
-    if (ok) quiz.score++;
-    panel.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (x.dataset.opt === quiz.correct) x.classList.add("right"); });
-    if (!ok) b.classList.add("wrong");
-    const p = PARTS[quiz.correct];
+    const c = quiz.cats[quiz.q.cat]; c.n++;
+    if (ok) { quiz.score++; c.r++; }
+    if (hoverEl) { hoverEl.classList.remove("is-hover"); hoverEl = null; }
     panel.querySelector(".score").textContent = `${quiz.score} rätt`;
+    const skip = panel.querySelector("[data-quiz=skip]"); if (skip) skip.closest(".panel-nav").remove();
     const last = quiz.n >= QUIZ_LEN;
     $("quiz-fb").innerHTML = `
       <div class="feedback ${ok ? "ok" : "no"}">${ok ? "Rätt!" : "Inte riktigt."}</div>
-      <p><strong>${esc(p.sv)}</strong> <span class="en">(${esc(p.en)})</span>. ${esc(p.desc)}</p>
+      ${extra || ""}<p>${quiz.q.explain}</p>
       <div class="panel-nav"><span></span><button type="button" data-quiz="${last ? "done" : "next"}">${last ? "Se resultat →" : "Nästa fråga →"}</button></div>`;
+  }
+  function answer(b) {
+    if (quiz.answered || quiz.q.kind !== "mc") return;
+    const ok = b.dataset.opt === quiz.q.correct;
+    panel.querySelectorAll("[data-opt]").forEach(x => { x.disabled = true; if (x.dataset.opt === quiz.q.correct) x.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    finishAnswer(ok);
+  }
+  function showAccepted() {
+    const els = visIn(quiz.q.accept);
+    els.forEach(el => el.classList.add("is-quiz"));
+    if (els[0]) els[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function answerClick(target) {
+    if (!quiz || quiz.answered || quiz.q.kind !== "click") return;
+    const hit = target.closest(quiz.q.accept);
+    const ok = !!hit && browser.contains(hit);
+    if (!ok) { const p = target.closest("[data-part]"); if (p) p.classList.add("is-wrong"); }
+    showAccepted();
+    const extra = ok ? "" : `<p class="qhint">Rätt svar är markerat med orange på exempelsidan.${target.closest("[data-part]") ? " Ditt klick är markerat med rött." : ""}</p>`;
+    finishAnswer(ok, extra);
+  }
+  function skipQuestion() {
+    if (!quiz || quiz.answered) return;
+    showAccepted();
+    finishAnswer(false, `<p class="qhint">Rätt svar är markerat med orange på exempelsidan.</p>`);
   }
 
   // ---------- Kort med skisser ----------
@@ -1752,9 +1907,9 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
     { id: "game", title: "Träffa målen", text: "Spela Träffa målen i fingerläget, tio tryck på varje storlek. Vid vilken storlek börjar du missa? Jämför med 44 px-regeln.",
       btn: "Gå till spelet", act: () => document.querySelector(".game").scrollIntoView({ behavior: "smooth", block: "center" }),
       answer: "De flesta missar ofta på 16 och 24 px och träffar nästan alltid på 44 och 56 px. Det är därför riktlinjerna säger minst 44–48 punkter för pekskärm." },
-    { id: "quiz", title: "Quizet", text: "Gör en hel omgång på tio frågor. Byt sedan till ett annat utseende eller till mobilläget och gör en omgång till. Målet är minst 8 rätt.",
+    { id: "quiz", title: "Quizet", text: "Gör en hel omgång på tio frågor. Frågorna blandar sidans delar, användarna, responsivitet, mönster och mus eller finger. Byt sedan till mobilläget och gör en omgång till. Målet är minst 8 rätt.",
       btn: "Starta quizet", act: () => { goUtforska(); if (!quiz) startQuiz(); },
-      answer: "Quizet rättar själv. Fick du fel på en del? Klicka på den i Utforska och läs förklaringen." },
+      answer: "Quizet rättar själv och visar på slutet hur det gick inom varje område. Det område du fick minst rätt på är det du ska repetera först." },
     { id: "errors", title: "Hitta fem fel, alla nivåer", text: "Klara Lätt, Svårare och Mobil i Hitta fem fel. Försök utan ledtrådar och med högst två missar per omgång.",
       btn: "Gå till Hitta fem fel", act: () => $("fel").scrollIntoView({ behavior: "smooth" }),
       answer: "Facit finns i spelet. Läs förklaringen till varje fel: de bygger på samma regler som tipsen i Utforska." },
