@@ -327,44 +327,44 @@ section.block { padding-block: 2.2rem; }
 
 /* ---------- Responsivt: surfplatta (≤ 1000 px) ---------- */
 @container site (max-width: 1000px) {
-  #site .s-search { min-width: 0; width: 32px; height: 32px; padding: 0; justify-content: center; }
-  #site .s-search .ph { display: none; }
-  #site .s-nav a { padding: 6px 7px; font-size: 13px; }
-  #site .s-body { grid-template-columns: 1fr; }
-  #site .s-aside { order: 0; grid-template-columns: 1fr 1fr; }
-  #site .s-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #site.v-mag .s-cards { grid-template-columns: 1fr; }
-  #site .s-hero h1 { font-size: 28px; }
-  #site.v-min .s-hero h1, #site.v-mag .s-hero h1 { font-size: 38px; }
-  #site .s-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site .s-search { min-width: 0; width: 32px; height: 32px; padding: 0; justify-content: center; }
+  .site .s-search .ph { display: none; }
+  .site .s-nav a { padding: 6px 7px; font-size: 13px; }
+  .site .s-body { grid-template-columns: 1fr; }
+  .site .s-aside { order: 0; grid-template-columns: 1fr 1fr; }
+  .site .s-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site.v-mag .s-cards { grid-template-columns: 1fr; }
+  .site .s-hero h1 { font-size: 28px; }
+  .site.v-min .s-hero h1, .site.v-mag .s-hero h1 { font-size: 38px; }
+  .site .s-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 /* ---------- Responsivt: mobil (≤ 620 px) ---------- */
 @container site (max-width: 620px) {
-  #site .s-topbar { display: none; }
-  #site .s-nav, #site .s-search { display: none; }
-  #site .s-burger { display: flex; }
-  #site .s-header { flex-direction: row; padding: 12px 16px; }
-  #site .s-mobilemenu.open { display: grid; padding: 4px 16px 10px; border-bottom: 1px solid var(--s-line); gap: 2px; }
-  #site .s-mobilemenu a { padding: 10px 6px; border-bottom: 1px solid var(--s-line); }
-  #site .s-crumbs { padding-inline: 16px; justify-content: flex-start; }
-  #site .s-hero { grid-template-columns: 1fr; padding: 24px 18px; margin-inline: 12px; }
-  #site.v-min .s-hero, #site.v-mag .s-hero { margin-inline: 0; }
-  #site.v-mag .s-hero { min-height: 260px; }
-  #site.v-lek .s-hero { background: radial-gradient(circle at 0% 0%, #ffd23f 0 34px, transparent 35px), radial-gradient(circle at 100% 100%, #ff6b4a 0 46px, transparent 47px), #6b4cf0; }
-  #site .s-hero h1, #site.v-min .s-hero h1, #site.v-mag .s-hero h1 { font-size: 26px; }
-  #site .s-hero-art { display: none; }
-  #site.v-mag .s-hero-art { display: grid; }
-  #site .s-cta { display: block; text-align: center; padding: 13px 18px; }
-  #site .s-ghost { display: block; text-align: center; margin: 4px 0 0; }
-  #site .s-body { padding: 18px 16px; }
-  #site .s-cards { grid-template-columns: 1fr; }
-  #site .s-card-img { aspect-ratio: 21 / 9; }
-  #site.v-mag .s-card { grid-template-columns: 100px minmax(0, 1fr); }
-  #site.v-mag .s-card-img { aspect-ratio: 1; }
-  #site .s-aside { grid-template-columns: 1fr; }
-  #site .s-footer { grid-template-columns: 1fr 1fr; padding: 18px 16px; }
-  #site .s-cookie { flex-direction: column; align-items: stretch; }
-  #site .s-cookie .s-btn { padding: 11px; }
+  .site .s-topbar { display: none; }
+  .site .s-nav, .site .s-search { display: none; }
+  .site .s-burger { display: flex; }
+  .site .s-header { flex-direction: row; padding: 12px 16px; }
+  .site .s-mobilemenu.open { display: grid; padding: 4px 16px 10px; border-bottom: 1px solid var(--s-line); gap: 2px; }
+  .site .s-mobilemenu a { padding: 10px 6px; border-bottom: 1px solid var(--s-line); }
+  .site .s-crumbs { padding-inline: 16px; justify-content: flex-start; }
+  .site .s-hero { grid-template-columns: 1fr; padding: 24px 18px; margin-inline: 12px; }
+  .site.v-min .s-hero, .site.v-mag .s-hero { margin-inline: 0; }
+  .site.v-mag .s-hero { min-height: 260px; }
+  .site.v-lek .s-hero { background: radial-gradient(circle at 0% 0%, #ffd23f 0 34px, transparent 35px), radial-gradient(circle at 100% 100%, #ff6b4a 0 46px, transparent 47px), #6b4cf0; }
+  .site .s-hero h1, .site.v-min .s-hero h1, .site.v-mag .s-hero h1 { font-size: 26px; }
+  .site .s-hero-art { display: none; }
+  .site.v-mag .s-hero-art { display: grid; }
+  .site .s-cta { display: block; text-align: center; padding: 13px 18px; }
+  .site .s-ghost { display: block; text-align: center; margin: 4px 0 0; }
+  .site .s-body { padding: 18px 16px; }
+  .site .s-cards { grid-template-columns: 1fr; }
+  .site .s-card-img, .site .s-card-img.b, .site .s-card-img.c { aspect-ratio: 21 / 9; }
+  .site.v-mag .s-card { grid-template-columns: 100px minmax(0, 1fr); }
+  .site.v-mag .s-card-img { aspect-ratio: 1; }
+  .site .s-aside { grid-template-columns: 1fr; }
+  .site .s-footer { grid-template-columns: 1fr 1fr; padding: 18px 16px; }
+  .site .s-cookie { flex-direction: column; align-items: stretch; }
+  .site .s-cookie .s-btn { padding: 11px; }
 }
 
 /* Markeringar */
@@ -498,6 +498,52 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
   .width-out { text-align: left; }
   .ctrl-label { min-width: 0; width: 100%; }
 }
+
+/* ---------- Öva: Hitta fem fel + uppdrag ---------- */
+.sub-head { margin: 1.6rem 0 .9rem; }
+.sub-head h3 { font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 700; }
+.sub-head p { margin: .35rem 0 0; color: var(--muted); max-width: 66ch; }
+.site .s-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--s-ink); margin-top: 4px; }
+.site .s-tiny { font-size: 10px; color: #9aa3ad; text-decoration: underline; flex: none; align-self: center; }
+.errstage { cursor: crosshair; }
+.errstage .browser { user-select: none; }
+.err-found, .err-revealed { outline: 3px solid var(--ok); outline-offset: 2px; }
+.err-found:not(.s-cookie):not(.s-hero-art), .err-revealed:not(.s-cookie):not(.s-hero-art) { position: relative; }
+.err-found::after, .err-revealed::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: rgba(47, 138, 74, .18); border: 3px solid var(--ok); }
+.err-found::before, .err-revealed::before { content: attr(data-num); position: absolute; z-index: 4; top: -11px; left: -11px; width: 24px; height: 24px; box-shadow: 0 0 0 2px #fff; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff; font: 700 13px/1 var(--f-body); pointer-events: none; }
+.err-revealed { outline-color: var(--hl); }
+.err-revealed::after { background: rgba(232, 137, 28, .2); border-color: var(--hl); }
+.err-revealed::before { background: var(--hl); color: #1d1200; }
+.err-miss { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid var(--bad); pointer-events: none; z-index: 5; animation: missfade 1s ease forwards; }
+@keyframes missfade { 0% { transform: scale(.6); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(1.1); opacity: 0; } }
+.err-fold { position: absolute; left: 0; right: 0; z-index: 4; border-top: 2px dashed #c2372f; pointer-events: none; }
+.err-fold span { position: absolute; right: 6px; top: 2px; font: 600 10px/1.2 var(--f-mono); background: #c2372f; color: #fff; padding: 2px 5px; border-radius: 3px; }
+.err-count { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; margin-top: .35rem; }
+.err-count small { display: block; font-family: var(--f-mono); font-size: .78rem; font-weight: 400; color: var(--muted); margin-top: .2rem; }
+.err-list { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .55rem; counter-reset: none; }
+.err-list li { border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; font-size: .93rem; }
+.err-list li.empty { border-style: dashed; color: var(--muted); }
+.err-list li.found { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, transparent); }
+.err-list li.revealed { border-color: var(--hl); background: var(--hl-soft); }
+.err-list li b { display: block; }
+.err-list li p { margin: .25rem 0 .35rem; }
+.err-list li button { all: unset; cursor: pointer; color: var(--blue); font-size: .86rem; text-decoration: underline; text-underline-offset: 3px; }
+.err-list li button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.err-hint { margin-top: .8rem; }
+.tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.task { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; display: grid; gap: .5rem; align-content: start; min-width: 0; }
+.task.done { border-color: var(--ok); }
+.task-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.task h4 { font-family: var(--f-display); font-size: 1.12rem; margin: 0; line-height: 1.2; }
+.task p { margin: 0; font-size: .94rem; }
+.task-check { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; color: var(--muted); cursor: pointer; }
+.task-check input { width: 1.15rem; height: 1.15rem; accent-color: var(--ok); margin: 0; cursor: pointer; }
+.task .chip { justify-self: start; }
+.task details { border-top: 1px dashed var(--line); padding-top: .45rem; font-size: .92rem; }
+.task summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.task details p { margin-top: .4rem; }
+.task-bar { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin-bottom: .9rem; }
+.task-bar .count { font-size: .9rem; }
 </style>
 
 <header class="topnav">
@@ -509,6 +555,7 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
       <a href="#inmatning">Mus eller finger</a>
       <a href="#monster">Designmönster</a>
       <a href="#prova">Prova själv</a>
+      <a href="#ova">Öva</a>
       <a href="#ordlista">Ordlista</a>
     </nav>
   </div>
@@ -772,6 +819,54 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
         </dialog>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ ÖVA ============ -->
+<section class="block" id="ova">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Öva</h2>
+      <p>Testa det du har lärt dig. Leta efter designfel på en slarvig version av exempelsidan och gör uppdragen, på lektionen eller hemma.</p>
+    </div>
+
+    <div class="sub-head" id="fel">
+      <h3>Hitta fem fel</h3>
+      <p>Någon har gjort en slarvig version av Norrviks bibliotek. Den innehåller fem designfel. Klicka där du tror att ett fel finns. Varje omgång väljer nya fel, så du kan spela flera gånger.</p>
+    </div>
+    <div class="controls">
+      <div class="ctrl-row">
+        <span class="ctrl-label">Nivå</span>
+        <div class="seg" role="group" aria-label="Nivå" id="err-level">
+          <button type="button" data-level="latt" aria-pressed="true">Lätt</button>
+          <button type="button" data-level="svar" aria-pressed="false">Svårare</button>
+          <button type="button" data-level="mobil" aria-pressed="false">Mobil</button>
+        </div>
+        <span class="spacer"></span>
+        <button type="button" class="chip" id="err-hint">Ge mig en ledtråd</button>
+        <button type="button" class="chip" id="err-facit">Visa facit</button>
+        <button type="button" class="chip primary" id="err-new">Ny omgång</button>
+      </div>
+    </div>
+    <div class="explorer">
+      <div class="left">
+        <div class="stage errstage" id="err-stage" aria-label="Slarvig version av exempelsidan. Klicka där du ser ett fel."><div class="scaler" id="err-scaler"></div></div>
+      </div>
+      <aside class="panel" id="err-panel" aria-live="polite"></aside>
+    </div>
+
+    <div class="sub-head" id="uppdrag">
+      <h3>Uppdrag</h3>
+      <p>Gör uppdragen i ordning. Knappen under varje uppdrag tar dig till rätt ställe på sidan. Läs svaret först när du har försökt själv. Bockarna sparas bara i din egen webbläsare.</p>
+    </div>
+    <div class="task-bar"><span class="count" id="task-count"></span><button type="button" class="chip" id="task-reset">Nollställ bockarna</button></div>
+    <div class="tasks" id="tasks-class"></div>
+
+    <div class="sub-head">
+      <h3>Hemuppgifter</h3>
+      <p>Uppgifter som kräver lite mer tid och eftertanke. De har inget facit. Ta med dina svar och skisser till nästa lektion.</p>
+    </div>
+    <div class="tasks" id="tasks-home"></div>
   </div>
 </section>
 
@@ -1419,6 +1514,289 @@ footer.page .wrap { padding-block: 1.4rem 2rem; color: var(--muted); font-size: 
   $("g-reset").onclick = buildGame;
   buildGame();
   inputReady = true;
+
+  // ---------- Öva: Hitta fem fel ----------
+  // En kopia av exempelsidan tas innan något har ändrats i den. Varje omgång görs en ny kopia med fem planterade fel.
+  const errTpl = browser.cloneNode(true);
+  [errTpl, ...errTpl.querySelectorAll("*")].forEach(el => {
+    el.removeAttribute("id"); el.removeAttribute("data-part"); el.removeAttribute("data-label"); el.removeAttribute("data-size");
+    el.classList.remove("is-sel", "is-hover", "is-quiz", "tgt", "small", "labels-on", "quiz-on", "touch-on", "coarse", "open", "v-min", "v-lek", "v-mag");
+  });
+  errTpl.removeAttribute("style");
+  errTpl.setAttribute("aria-hidden", "true");
+  errTpl.querySelectorAll("button").forEach(b => b.tabIndex = -1);
+
+  // Rätta de två fel som exempelsidan i Utforska har med flit, så att den slarviga sidan bara har de planterade felen.
+  function errBase(root) {
+    const inp = root.querySelector(".s-aside .s-input");
+    const lbl = document.createElement("span"); lbl.className = "s-lbl"; lbl.textContent = "E-postadress";
+    inp.before(lbl);
+    root.querySelector(".s-cookie").innerHTML = `<p>Vi vill använda kakor för att se hur webbplatsen används.</p><div class="s-btn">Neka</div><div class="s-btn">Godkänn</div>`;
+  }
+  const q = (root, sel) => root.querySelector(sel);
+  const ERRORS = [
+    // ---- Lätt ----
+    { id: "cta", levels: ["latt"], group: "heroBtns", part: "cta", title: "Otydlig knapptext",
+      explain: "Huvudknappen säger \"Klicka här\". En uppmaningsknapp ska säga vad som händer, till exempel \"Se alla evenemang\".",
+      hint: "Läs texten på knapparna i hero-sektionen.",
+      apply: r => { const el = q(r, ".s-cta"); el.textContent = "Klicka här"; return el; } },
+    { id: "h1", levels: ["latt"], group: "h1", part: "h1", title: "Rubriken säger ingenting",
+      explain: "Huvudrubriken är bara \"Välkommen!\". Den ska berätta vad sidan handlar om, även för den som inte läser något annat.",
+      hint: "Läs den största rubriken på sidan.",
+      apply: r => { const el = q(r, ".s-hero h1"); el.textContent = "Välkommen!"; return el; } },
+    { id: "contrast", levels: ["latt", "mobil"], group: "body", part: "bodytext", title: "För låg kontrast",
+      explain: "Ljusgrå text på vit bakgrund är svår att läsa, särskilt i solljus eller för den som ser dåligt.",
+      hint: "Titta på texten under rubriken Nästa vecka.",
+      apply: r => { const el = q(r, ".s-main > p"); el.style.color = "#cfd4da"; return el; } },
+    { id: "label", levels: ["latt", "svar", "mobil"], group: "form", part: "form", title: "Fältet saknar etikett",
+      explain: "Bara platshållartexten säger vad fältet är till för, och den försvinner när man börjar skriva. Varje fält behöver en synlig etikett.",
+      hint: "Titta på nyhetsbrevet.",
+      apply: r => { q(r, ".s-lbl").remove(); return q(r, ".s-input").closest(".s-box"); } },
+    { id: "cookie", levels: ["latt", "mobil"], group: "cookie", part: "cookie", title: "Svårt att neka kakor",
+      explain: "Godkänn är en stor knapp men Neka är en liten grå länk. Det ska vara lika lätt att neka som att godkänna.",
+      hint: "Titta på rutan om kakor längst ner.",
+      apply: r => { const el = q(r, ".s-cookie"); el.querySelector(".s-btn").outerHTML = `<span class="s-tiny">Neka</span>`; return el; } },
+    { id: "twocta", levels: ["latt"], group: "heroBtns", part: "secondary", title: "Två knappar tävlar",
+      explain: "Prenumerera ser exakt ut som huvudknappen, så ingen av dem sticker ut. Det viktigaste valet ska synas mest.",
+      hint: "Jämför de två knapparna i hero-sektionen.",
+      apply: r => { const el = q(r, ".s-ghost"); el.className = "s-cta"; el.style.marginLeft = "8px"; return el; } },
+    { id: "tab", levels: ["latt"], group: "tab", part: "tab", title: "Sidan saknar titel",
+      explain: "Fliken visar \"Namnlös sida\". Sidtiteln syns i fliken, i bokmärken och i sökresultat, och ska säga vad sidan handlar om.",
+      hint: "Titta högst upp, i webbläsarens flik.",
+      apply: r => { const el = q(r, ".tabpill"); el.lastElementChild.textContent = "Namnlös sida"; return el; } },
+    { id: "logo", levels: ["latt"], group: "logo", part: "logo", title: "Logotypen på oväntad plats",
+      explain: "Besökare letar efter logotypen uppe till vänster och klickar på den för att komma till startsidan. Här har den hamnat längst till höger.",
+      hint: "Titta på sidhuvudet.",
+      apply: r => { const el = q(r, ".s-logo"); el.style.order = "5"; return el; } },
+    // ---- Svårare ----
+    { id: "active", levels: ["svar"], group: "nav", part: "nav", title: "Man ser inte var man är",
+      explain: "Ingen menylänk är markerad, så besökaren ser inte att hen är under Evenemang. Den aktiva sidan ska synas i menyn.",
+      hint: "Titta på huvudmenyn. Vilken sida är du på?",
+      apply: r => { const el = q(r, ".s-nav"); el.querySelector(".on").classList.remove("on"); return el; } },
+    { id: "crumb", levels: ["svar"], group: "crumbs", part: "crumbs", title: "Sista brödsmulan är en länk",
+      explain: "Det sista steget är sidan du redan står på. Som länk leder den bara tillbaka hit och förvirrar.",
+      hint: "Titta på stigen Hem › Evenemang › …",
+      apply: r => { const el = q(r, ".s-crumbs"); el.querySelector("b").outerHTML = `<a style="color:#2563d6;text-decoration:underline">Hösten 2026</a>`; return el; } },
+    { id: "ratio", levels: ["svar"], group: "cards", part: "cardgrid", title: "Korten linjerar inte",
+      explain: "Bilderna har olika format, så rubrikerna hamnar på olika höjd. Samma bildformat på alla kort gör sidan ordnad.",
+      hint: "Jämför de tre korten med varandra.",
+      apply: r => { const el = q(r, ".s-cards"); const imgs = el.querySelectorAll(".s-card-img"); imgs[0].style.aspectRatio = "1 / 1"; imgs[2].style.aspectRatio = "21 / 9"; return el; } },
+    { id: "meta", levels: ["svar"], group: "cards", part: "meta", title: "Ett kort saknar datum",
+      explain: "Två kort visar dag och tid, men det mittersta saknar det. Samma uppgifter ska finnas på alla kort så att man kan jämföra.",
+      hint: "Läs den lilla texten ovanför korttitlarna.",
+      apply: r => { const body = r.querySelectorAll(".s-card-body")[1]; body.querySelector("small").remove(); return body; } },
+    { id: "measure", levels: ["svar"], group: "body", part: "bodytext", title: "För långa rader",
+      explain: "Stycket går över hela bredden, över 100 tecken per rad. Ögat tappar lätt bort sig när det ska hitta nästa rad. Sikta på 50–75 tecken.",
+      hint: "Titta på stycket under Nästa vecka.",
+      apply: r => { const el = q(r, ".s-main > p"); el.style.maxWidth = "none"; el.textContent = "Boka plats till evenemangen via kalendern eller i receptionen. Vissa evenemang har ett begränsat antal platser och då gäller först till kvarn. Om du har bokat men inte kan komma vill vi att du avbokar så snart som möjligt, så att någon annan kan få din plats."; return el; } },
+    { id: "hidden", levels: ["svar"], group: "sidebar", part: "sidebar", title: "Viktig information är gömd",
+      explain: "Att sagostunden är inställd är viktigt för dem som tänkt komma, men det står med liten grå text längst ner i sidofältet. Innehåll i sidofältet får minst uppmärksamhet.",
+      hint: "Läs allt i sidofältet.",
+      apply: r => { const el = document.createElement("div"); el.className = "s-box"; el.style.cssText = "font-size:10.5px;color:#9aa3ad;background:none"; el.textContent = "Obs! Sagostunden lördag 14 nov är inställd."; q(r, ".s-aside").appendChild(el); return el; } },
+    { id: "social", levels: ["svar"], group: "social", part: "social", title: "Ikoner som ingen känner igen",
+      explain: "Symbolerna säger inte vilka sociala medier de leder till. Använd igenkännbara logotyper eller skriv ut namnet.",
+      hint: "Titta längst ner till höger i sidfoten.",
+      apply: r => { const el = q(r, ".s-social"); ["✦", "◎", "⌘"].forEach((t, i) => { el.children[i].textContent = t; }); return el; } },
+    // ---- Mobil ----
+    { id: "pages", levels: ["mobil"], group: "pages", part: "pagination", title: "För små klickytor",
+      explain: "Sidnumreringens knappar är bara 18 × 18 punkter och sitter tätt. Med fingret trycker man lätt fel. Minst 44 punkter är en vanlig tumregel.",
+      hint: "Titta på siffrorna under korten.",
+      apply: r => { const el = q(r, ".s-pages"); el.style.gap = "1px"; el.querySelectorAll("a").forEach(a => { a.style.cssText = "min-width:18px;height:18px;font-size:10px;padding:0 2px"; }); return el; } },
+    { id: "burger", levels: ["mobil"], group: "nav", part: "nav", title: "Menyn får inte plats",
+      explain: "Alla menyval ligger kvar i sidhuvudet och bryts på flera rader. På mobil göms menyn oftast bakom en hamburgermeny.",
+      hint: "Titta på sidhuvudet.",
+      apply: r => { const el = q(r, ".s-header"); el.style.flexWrap = "wrap"; const n = q(r, ".s-nav"); n.style.cssText = "display:flex;flex-wrap:wrap"; q(r, ".s-burger").style.display = "none"; return el; } },
+    { id: "heroimg", levels: ["mobil"], group: "hero", part: "heroimg", title: "Bilden trycker ner rubriken",
+      explain: "En hög bild ligger före rubriken, så rubriken hamnar under vecket. Man ser inte vad sidan handlar om utan att scrolla. Lägg rubriken först eller ta bort bilden på små skärmar.",
+      hint: "Vad ser man först, ovanför den streckade linjen?",
+      apply: r => { const el = q(r, ".s-hero-art"); el.style.cssText = "display:block;order:-1;aspect-ratio:3 / 4"; return el; } },
+    { id: "smallcta", levels: ["mobil"], group: "heroBtns", part: "cta", title: "Huvudknappen är för liten",
+      explain: "På mobil ska uppmaningsknappen vara stor och lätt att träffa med tummen, gärna lika bred som skärmen. Här är den liten.",
+      hint: "Titta på knappen i hero-sektionen.",
+      apply: r => { const el = q(r, ".s-cta"); el.style.cssText = "display:inline-block;padding:3px 7px;font-size:10.5px"; return el; } },
+    { id: "tinytext", levels: ["mobil"], group: "body", part: "bodytext", title: "För liten text",
+      explain: "Stycket under Nästa vecka är mycket mindre än resten av texten. På en mobil måste man zooma för att kunna läsa det.",
+      hint: "Jämför textstorlekarna under Nästa vecka.",
+      apply: r => { const el = q(r, ".s-main > p"); el.style.fontSize = "9px"; return el; } }
+  ];
+  const LEVELS = { latt: { name: "Lätt", w: 1060 }, svar: { name: "Svårare", w: 1060 }, mobil: { name: "Mobil", w: 375 } };
+  const errStage = $("err-stage"), errScaler = $("err-scaler"), errPanel = $("err-panel");
+  let errLevel = "latt", errBrowser = null, errScale = 1, err = null;
+
+  function fitErr() {
+    if (!errBrowser) return;
+    const avail = errStage.clientWidth; if (!avail) return;
+    const w = LEVELS[errLevel].w;
+    errScale = Math.min(1, avail / w);
+    errBrowser.style.width = w + "px"; errScaler.style.width = w + "px";
+    errScaler.style.transform = `translateX(${Math.max(0, (avail - w * errScale) / 2)}px) scale(${errScale})`;
+    errStage.style.height = Math.ceil(errBrowser.offsetHeight * errScale) + "px";
+  }
+  if (window.ResizeObserver) { new ResizeObserver(fitErr).observe(errStage); new ResizeObserver(fitErr).observe(errScaler); }
+  window.addEventListener("resize", fitErr);
+
+  function newRound() {
+    const picked = [], groups = new Set();
+    shuffle(ERRORS.filter(e => e.levels.includes(errLevel))).forEach(e => { if (picked.length < 5 && !groups.has(e.group)) { picked.push(e); groups.add(e.group); } });
+    const b = errTpl.cloneNode(true);
+    errBase(b);
+    const spots = picked.map(e => e.apply(b));
+    if (errLevel === "mobil") {
+      // Streckad linje där en vanlig mobilskärm slutar (cirka 670 punkter inklusive webbläsarens fält)
+      const fold = document.createElement("div"); fold.className = "err-fold"; fold.innerHTML = "<span>Vecket: hit syns sidan utan att man scrollar</span>";
+      fold.style.top = "590px"; b.querySelector(".site").appendChild(fold);
+    }
+    errScaler.replaceChildren(b); errBrowser = b;
+    err = { picked, spots, found: [], revealed: false, misses: 0, hints: 0, hint: null };
+    fitErr(); requestAnimationFrame(fitErr);
+    renderErr();
+  }
+  function errDone() { return err.revealed || err.found.length === err.picked.length; }
+  function renderErr() {
+    const n = err.picked.length, f = err.found.length;
+    const order = [...err.found, ...(err.revealed ? err.picked.map((_, i) => i).filter(i => !err.found.includes(i)) : [])];
+    const items = order.map((i, k) => {
+      const e = err.picked[i], rev = !err.found.includes(i);
+      return `<li class="${rev ? "revealed" : "found"}"><b>${k + 1}. ${esc(e.title)}${rev ? " (facit)" : ""}</b><p>${esc(e.explain)}</p><button type="button" data-goto="${e.part}">Läs om ${esc(PARTS[e.part].sv.toLowerCase())} i Utforska →</button></li>`;
+    });
+    for (let k = order.length; k < n; k++) items.push(`<li class="empty">${k + 1}. Inte hittat än</li>`);
+    let msg = "";
+    if (errDone()) {
+      msg = f === n ? (err.misses <= 2 && !err.hints ? `Skarpt öga! Alla fel hittade.${errLevel === "latt" ? " Prova nivån Svårare." : errLevel === "svar" ? " Prova nivån Mobil." : ""}` : "Alla fel hittade! Tryck på Ny omgång för nya fel.")
+        : `Du hittade ${f} av ${n} själv. Läs igenom förklaringarna och prova en ny omgång.`;
+    }
+    errPanel.innerHTML = `
+      <div class="eyebrow">Hitta fem fel · ${LEVELS[errLevel].name}</div>
+      <div class="err-count">${f} av ${n} hittade<small>Missar: ${err.misses} · Ledtrådar: ${err.hints}</small></div>
+      ${err.hint != null && !errDone() ? `<div class="note err-hint"><strong>Ledtråd</strong>${esc(err.picked[err.hint].hint)}</div>` : ""}
+      ${msg ? `<p class="feedback ok">${msg}</p>` : `<p style="color:var(--muted);font-size:.93rem">Klicka på exempelsidan där du ser något som är fel. Felen handlar om det du har läst i Utforska.</p>`}
+      <ol class="err-list">${items.join("")}</ol>`;
+    $("err-hint").disabled = $("err-facit").disabled = errDone();
+  }
+  function markSpot(i, cls, num) {
+    const el = err.spots[i]; el.classList.add(cls); el.dataset.num = num;
+  }
+  errStage.addEventListener("click", e => {
+    if (!err || errDone()) return;
+    const pad = 12;
+    let best = null;
+    err.spots.forEach((el, i) => {
+      if (err.found.includes(i)) return;
+      const r = el.getBoundingClientRect();
+      const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+      const d = Math.hypot(dx, dy), area = r.width * r.height;
+      if (d <= pad && (!best || d < best.d || (d === best.d && area < best.area))) best = { i, d, area };
+    });
+    if (best) {
+      err.found.push(best.i);
+      markSpot(best.i, "err-found", err.found.length);
+      if (err.hint === best.i) err.hint = null;
+      renderErr();
+    } else {
+      err.misses++;
+      const r = errStage.getBoundingClientRect();
+      const m = document.createElement("span"); m.className = "err-miss";
+      m.style.left = (e.clientX - r.left) + "px"; m.style.top = (e.clientY - r.top) + "px";
+      errStage.appendChild(m); setTimeout(() => m.remove(), 1000);
+      renderErr();
+    }
+  });
+  $("err-hint").onclick = () => {
+    if (!err || errDone()) return;
+    const left = err.picked.map((_, i) => i).filter(i => !err.found.includes(i));
+    if (err.hint == null || err.found.includes(err.hint)) { err.hint = left[0]; err.hints++; }
+    renderErr();
+  };
+  $("err-facit").onclick = () => {
+    if (!err || errDone()) return;
+    err.revealed = true;
+    let k = err.found.length;
+    err.picked.forEach((_, i) => { if (!err.found.includes(i)) markSpot(i, "err-revealed", ++k); });
+    renderErr();
+  };
+  $("err-new").onclick = newRound;
+  $("err-level").addEventListener("click", e => {
+    const b = e.target.closest("[data-level]"); if (!b) return;
+    errLevel = b.dataset.level;
+    $("err-level").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    newRound();
+  });
+  function gotoPart(id) {
+    if (quiz) stopQuiz();
+    $("utforska").scrollIntoView({ behavior: "smooth" });
+    const el = allParts().find(x => x.dataset.part === id && isVisible(x));
+    if (el) select(el);
+    else { select(null); panel.innerHTML = `<div class="eyebrow">Syns inte just nu</div><h3 style="margin-top:.4rem">${esc(PARTS[id].sv)}</h3><p>Den här delen syns inte i den nuvarande skärmbredden. Dra reglaget för att hitta den.</p>`; }
+  }
+  errPanel.addEventListener("click", e => { const b = e.target.closest("[data-goto]"); if (b) gotoPart(b.dataset.goto); });
+  newRound();
+
+  // ---------- Öva: Uppdrag ----------
+  const goUtforska = () => $("utforska").scrollIntoView({ behavior: "smooth" });
+  const TASKS = [
+    { id: "bp", title: "Hitta brytpunkterna", text: "Dra reglaget långsamt från 1440 till 320 px. Vid vilka bredder hoppar layouten? Skriv ner tre saker som ändras vid varje hopp.",
+      btn: "Gå till reglaget", act: () => { setWidth(1440); goUtforska(); setTimeout(() => $("vp").focus({ preventScroll: true }), 500); },
+      answer: "Vid 1000 px: sökfältet krymper till en ikon, korten går från tre till två kolumner och sidofältet flyttar under innehållet. Vid 620 px: toppfältet försvinner, menyn göms bakom en hamburgermeny, toppbilden tas bort och korten läggs i en kolumn." },
+    { id: "gone", title: "Vart tog det vägen?", text: "Ställ in Mobil. Vilka delar har försvunnit, och var hittar man deras innehåll nu? Tryck på hamburgermenyn.",
+      btn: "Visa mobilläget", act: () => { setWidth(375); goUtforska(); },
+      answer: "Toppfältet, huvudmenyn och sökfältet syns inte. Menylänkarna, sök och In English finns i hamburgermenyn. Toppbilden är borttagen helt för att rubriken ska synas direkt." },
+    { id: "own", title: "Exempelsidan bryter mot sina egna råd", text: "Klicka på formuläret och cookie-bannern på exempelsidan och läs \"Tänk på\". Vad gör sidan själv fel?",
+      btn: "Gå till exempelsidan", act: () => { setWidth(1280); goUtforska(); },
+      answer: "Nyhetsbrevets fält har bara platshållartext och ingen synlig etikett. Cookie-bannern har bara \"Jag förstår\" och ingen Neka-knapp. Diskutera: kakor som krävs för att sidan ska fungera behöver faktiskt inget samtycke. Är bannern då fel?" },
+    { id: "looks", title: "Fyra utseenden, samma delar", text: "Välj en del, till exempel sidhuvudet eller korten, och jämför den i alla fyra utseenden. Beskriv skillnaderna med orden typsnitt, färg, form och luft.",
+      btn: "Gå till utseendena", act: goUtforska,
+      answer: "Exempel för sidhuvudet. Klassisk: logotyp till vänster och meny i mitten. Minimal: mycket luft och en understruken aktiv länk utan färg. Lekfull: centrerat, runda menyknappar och tjocka konturer. Magasin: mörkt, kursiv logotyp och meny i versaler med extra luft mellan bokstäverna." },
+    { id: "finger", title: "För små för fingret", text: "Välj Finger och Mobil. Vilka klickytor blir röda? Tryck sedan på Anpassa för finger. Vad ändrades, och vad är priset för att knapparna blir större?",
+      btn: "Visa fingerläget", act: () => { setWidth(375); setInput("touch"); goUtforska(); },
+      answer: "Bland annat logotypen, hamburgermenyn, brödsmulorna, sidnumreringen, prenumerera-knappen och de sociala ikonerna är under 44 punkter höga. Efter anpassningen är alla minst 44 × 44. Priset är att allt tar mer plats, så sidan blir längre och mindre syns på en gång." },
+    { id: "game", title: "Träffa målen", text: "Spela Träffa målen i fingerläget, tio tryck på varje storlek. Vid vilken storlek börjar du missa? Jämför med 44 px-regeln.",
+      btn: "Gå till spelet", act: () => document.querySelector(".game").scrollIntoView({ behavior: "smooth", block: "center" }),
+      answer: "De flesta missar ofta på 16 och 24 px och träffar nästan alltid på 44 och 56 px. Det är därför riktlinjerna säger minst 44–48 punkter för pekskärm." },
+    { id: "quiz", title: "Quizet", text: "Gör en hel omgång på tio frågor. Byt sedan till ett annat utseende eller till mobilläget och gör en omgång till. Målet är minst 8 rätt.",
+      btn: "Starta quizet", act: () => { goUtforska(); if (!quiz) startQuiz(); },
+      answer: "Quizet rättar själv. Fick du fel på en del? Klicka på den i Utforska och läs förklaringen." },
+    { id: "errors", title: "Hitta fem fel, alla nivåer", text: "Klara Lätt, Svårare och Mobil i Hitta fem fel. Försök utan ledtrådar och med högst två missar per omgång.",
+      btn: "Gå till Hitta fem fel", act: () => $("fel").scrollIntoView({ behavior: "smooth" }),
+      answer: "Facit finns i spelet. Läs förklaringen till varje fel: de bygger på samma regler som tipsen i Utforska." },
+    { id: "real", home: true, title: "Analysera en riktig webbplats", text: "Öppna en webbplats du använder ofta, till exempel kommunens, en webbutik eller en tidning. Hitta minst tio av delarna från exempelsidan och skriv ner vad de heter. Gör sedan fönstret smalt och anteckna vad som händer.",
+      answer: "Tips: ta skärmbilder i bred och smal storlek och skriv delarnas namn direkt på bilderna." },
+    { id: "choose", home: true, title: "Välj utseende", text: "Vilket av de fyra utseendena passar bäst för ett riktigt bibliotek, en förskola och en restaurang? Motivera med begreppen från sidan.",
+      answer: "Tips: tänk på vem som är målgruppen, vad besökaren vill göra och vilken känsla verksamheten vill ge." },
+    { id: "sketch", home: true, title: "Skissa en egen variant", text: "Skissa ett femte utseende för Norrviks bibliotek på papper. Behåll alla delar men ändra typsnitt, färger och former. Gör en skiss för dator och en för mobil.",
+      answer: "Tips: börja med mobilen. Bestäm två typsnitt och högst fyra färger innan du ritar." }
+  ];
+  const TKEY = "anatomi-uppdrag";
+  let tDone = {};
+  try { tDone = JSON.parse(localStorage.getItem(TKEY) || "{}") || {}; } catch (e) { tDone = {}; }
+  function saveTasks() { try { localStorage.setItem(TKEY, JSON.stringify(tDone)); } catch (e) {} }
+  function taskHtml(t) {
+    const n = TASKS.filter(x => !!x.home === !!t.home).indexOf(t) + 1;
+    return `<article class="task${tDone[t.id] ? " done" : ""}" data-task="${t.id}">
+      <div class="task-top"><span class="cat">${t.home ? "Hemuppgift" : "Uppdrag"} ${n}</span>
+        <label class="task-check"><input type="checkbox" data-check="${t.id}"${tDone[t.id] ? " checked" : ""}> Klar</label></div>
+      <h4>${esc(t.title)}</h4><p>${esc(t.text)}</p>
+      ${t.btn ? `<button type="button" class="chip" data-act="${t.id}">${esc(t.btn)} →</button>` : ""}
+      <details><summary>${t.home ? "Visa tips" : "Visa svar"}</summary><p>${esc(t.answer)}</p></details></article>`;
+  }
+  function renderTasks() {
+    $("tasks-class").innerHTML = TASKS.filter(t => !t.home).map(taskHtml).join("");
+    $("tasks-home").innerHTML = TASKS.filter(t => t.home).map(taskHtml).join("");
+    const done = TASKS.filter(t => tDone[t.id]).length;
+    $("task-count").textContent = `${done} av ${TASKS.length} klara`;
+  }
+  $("ova").addEventListener("change", e => {
+    const c = e.target.closest("[data-check]"); if (!c) return;
+    if (c.checked) tDone[c.dataset.check] = true; else delete tDone[c.dataset.check];
+    saveTasks();
+    c.closest(".task").classList.toggle("done", c.checked);
+    $("task-count").textContent = `${TASKS.filter(t => tDone[t.id]).length} av ${TASKS.length} klara`;
+  });
+  $("ova").addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const t = TASKS.find(x => x.id === b.dataset.act); if (t && t.act) t.act();
+  });
+  $("task-reset").onclick = () => { tDone = {}; saveTasks(); renderTasks(); };
+  renderTasks();
 
   // ---------- Start ----------
   applyLabels();
