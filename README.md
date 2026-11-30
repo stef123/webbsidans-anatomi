@@ -8,7 +8,8 @@ På sidan kan du bland annat:
 - dra i skärmbredden och se hur sidan anpassar sig (responsiv design),
 - växla mellan fyra designvarianter av samma sida,
 - jämföra mus och finger som inmatning,
-- testa dig själv i ett quiz och slå upp ord i ordlistan.
+- testa dig själv i ett quiz och slå upp ord i ordlistan,
+- öva med Hitta fem fel (designfel i tre nivåer) och uppdrag med svar.
 
 ## Öppna sidan
 
